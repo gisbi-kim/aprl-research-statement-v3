@@ -1213,38 +1213,141 @@
       color: #e6f4ff;
     }
 
-    .pathway-links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-    }
-    .pathway-link {
+    /* Chronological Research Lineage Timeline */
+    .lineage-timeline {
+      position: relative;
+      margin-top: 26px;
+      padding-left: 30px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 10px;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lineage-timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--line-strong) 0%, var(--m-main) 78%, var(--aprl-brand-warm) 100%);
+    }
+    .lineage-item {
+      position: relative;
+      padding: 15px 18px;
+      border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--paper);
-      color: var(--ink);
-      transition: border-color 140ms ease, transform 140ms ease;
+      transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
     }
-    .pathway-link:hover {
+    .lineage-item:hover {
+      border-color: var(--m-line);
+      box-shadow: var(--shadow-sm);
+    }
+    .lineage-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 21px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2.5px solid var(--m-main);
+      box-shadow: 0 0 0 3px var(--canvas);
+    }
+    .lineage-item.is-current {
+      background: linear-gradient(135deg, var(--m-soft) 0%, var(--paper) 68%);
+      border-color: var(--m-main);
+      border-width: 1.5px;
+    }
+    .lineage-item.is-current::before {
+      background: var(--aprl-brand);
       border-color: var(--aprl-brand);
-      transform: translateY(-1px);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--aprl-brand) 22%, transparent);
+    }
+    .lineage-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 5px;
+    }
+    .lineage-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lineage-date {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--m-main);
+      letter-spacing: 0.04em;
+    }
+    .lineage-ver {
+      font-size: 11px;
+      font-weight: 750;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .lineage-item.is-current .lineage-ver {
+      background: var(--aprl-brand);
+      border-color: var(--aprl-brand);
+      color: #ffffff;
+    }
+    .lineage-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .lineage-title a {
+      color: var(--ink);
       text-decoration: none;
     }
-    .pathway-link small {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .lineage-title a:hover {
+      color: var(--m-main);
+      text-decoration: underline;
     }
-    .pathway-link strong { font-size: 13.8px; color: var(--ink); }
+    .lineage-desc {
+      margin: 5px 0 0;
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.54;
+    }
+    .lineage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .lineage-chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--m-main);
+      text-decoration: none;
+      transition: all 140ms ease;
+    }
+    .lineage-chip-link:hover {
+      background: var(--m-soft);
+      border-color: var(--m-main);
+      text-decoration: none;
+    }
 
     /* Footer */
     .site-footer {
@@ -1283,7 +1386,7 @@
       .inst-right { display: none; }
       .icon-btn[onclick] { display: none; }
       .version-ribbon { border-radius: 14px; padding: 8px 10px; font-size: 11.2px; }
-      .triad-grid, .bridge-rows, .tri-note-grid, .pillar-foot-grid, .phase-grid, .pathway-links {
+      .triad-grid, .bridge-rows, .tri-note-grid, .pillar-foot-grid, .phase-grid {
         grid-template-columns: 1fr;
       }
       .triad-card + .triad-card { border-left: 0; border-top: 1px solid var(--line-soft); }
@@ -2147,23 +2250,72 @@
           </div>
         </div>
 
-        <div class="pathway-links" aria-label="APRL Research Statement Reading Pathway">
-          <a class="pathway-link" href="https://gisbi-kim.github.io/aprl-research-vision/" target="_blank" rel="noopener">
-            <div><small>v2.0 · Research Vision</small><strong>Persistent, Intent-Grounded, Resilient Embodied Intelligence</strong></div>
-            <span>↗</span>
-          </a>
-          <a class="pathway-link" href="https://gisbi-kim.github.io/situated-spatial-intelligence/" target="_blank" rel="noopener">
-            <div><small>v2.1 · Research Statement</small><strong>Situated Spatial Intelligence (GSI·RGP·ASM·CSI·ESI)</strong></div>
-            <span>↗</span>
-          </a>
-          <a class="pathway-link" href="https://gisbi-kim.github.io/aprl-research-philosophy/" target="_blank" rel="noopener">
-            <div><small>Foundational Text</small><strong>APRL Research Philosophy: From Maps to Experience</strong></div>
-            <span>↗</span>
-          </a>
-          <a class="pathway-link" href="https://gisbi-kim.github.io/situated-spatial-memory-manifesto/" target="_blank" rel="noopener">
-            <div><small>Manifesto</small><strong>APRL Situated Spatial Memory Manifesto</strong></div>
-            <span>↗</span>
-          </a>
+        <div class="lineage-timeline" aria-label="APRL Research Statement Chronological Lineage">
+          <article class="lineage-item">
+            <div class="lineage-top">
+              <div class="lineage-meta">
+                <span class="lineage-date">2024</span>
+                <span class="lineage-ver">v1.0 · Founding Statement</span>
+              </div>
+            </div>
+            <h3 class="lineage-title">Experience 2.0 &amp; Self-Evolving Robot Web</h3>
+            <p class="lineage-desc">다중 로봇·센서·시점의 경험을 하나의 공유 세계모델로 재구성하는 APRL 초대 연구 선언.</p>
+          </article>
+
+          <article class="lineage-item">
+            <div class="lineage-top">
+              <div class="lineage-meta">
+                <span class="lineage-date">2026.07</span>
+                <span class="lineage-ver">v2.0 · Research Vision</span>
+              </div>
+              <a class="lineage-chip-link" href="https://gisbi-kim.github.io/aprl-research-vision/" target="_blank" rel="noopener">Read Essay ↗</a>
+            </div>
+            <h3 class="lineage-title">
+              <a href="https://gisbi-kim.github.io/aprl-research-vision/" target="_blank" rel="noopener">Persistent, Intent-Grounded, and Resilient Embodied Intelligence</a>
+            </h3>
+            <p class="lineage-desc">개별 기술명이 아니라 로봇이 현실에서 궁극적으로 달성해야 할 3대 지능 성질 정의.</p>
+          </article>
+
+          <article class="lineage-item">
+            <div class="lineage-top">
+              <div class="lineage-meta">
+                <span class="lineage-date">2026.08</span>
+                <span class="lineage-ver">v2.1 · Research Statement</span>
+              </div>
+              <a class="lineage-chip-link" href="https://gisbi-kim.github.io/situated-spatial-intelligence/" target="_blank" rel="noopener">Read Statement ↗</a>
+            </div>
+            <h3 class="lineage-title">
+              <a href="https://gisbi-kim.github.io/situated-spatial-intelligence/" target="_blank" rel="noopener">Situated Spatial Intelligence (GSI · RGP · ASM · CSI · ESI)</a>
+            </h3>
+            <p class="lineage-desc">공간 구성·현실 검증·공간기억·인간 공유·물리 실행의 5대 연구축과 폐루프 프레임워크 정립.</p>
+          </article>
+
+          <article class="lineage-item">
+            <div class="lineage-top">
+              <div class="lineage-meta">
+                <span class="lineage-date">2026.08 – 09</span>
+                <span class="lineage-ver">Foundational Texts &amp; Manifesto</span>
+              </div>
+            </div>
+            <h3 class="lineage-title">From Maps to Experience — Epistemic Lifecycle &amp; SSI Manifesto</h3>
+            <p class="lineage-desc">“The map is a hypothesis, not the truth.” 경험이 행동으로, 행동 결과가 다시 이해로 환류되는 APRL 연구철학.</p>
+            <div class="lineage-actions">
+              <a class="lineage-chip-link" href="https://gisbi-kim.github.io/aprl-research-philosophy/" target="_blank" rel="noopener">APRL Research Philosophy ↗</a>
+              <a class="lineage-chip-link" href="https://gisbi-kim.github.io/situated-spatial-memory-manifesto/" target="_blank" rel="noopener">APRL SSI Manifesto ↗</a>
+            </div>
+          </article>
+
+          <article class="lineage-item is-current">
+            <div class="lineage-top">
+              <div class="lineage-meta">
+                <span class="lineage-date">2027 – 2032</span>
+                <span class="lineage-ver">v3.0 · Current · 5-Year Plan</span>
+              </div>
+              <a class="lineage-chip-link" href="#top">Back to Top ↑</a>
+            </div>
+            <h3 class="lineage-title">MTV: Memory–Trust–Verification Stack</h3>
+            <p class="lineage-desc">v1–v2.1의 비전과 5대 축을 3개의 정식화된 아키텍처 엔진(Memory · Trust · Verification)으로 통합한 APRL 5개년 연구 계획.</p>
+          </article>
         </div>
       </section>
 
