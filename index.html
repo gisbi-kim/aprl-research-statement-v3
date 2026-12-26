@@ -990,13 +990,146 @@
       line-height: 1.58;
     }
     .foot-box-label {
-      display: block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--faint);
       margin-bottom: 5px;
+    }
+    .frontier-link {
+      color: var(--m-main);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .frontier-link:hover { text-decoration-style: solid; }
+    .frontier-mini-btn {
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--m-main);
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--m-soft);
+      border: 1px solid var(--m-line);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .frontier-mini-btn:hover {
+      background: var(--aprl-brand);
+      color: #fff;
+      border-color: var(--aprl-brand);
+      text-decoration: none;
+    }
+
+    /* Lightbox Modal for 2045 Future Technologies Table */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 17, 29, 0.76);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      width: min(760px, 100%);
+      max-height: 92vh;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-subtle);
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .modal-head p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      border-color: var(--aprl-brand);
+      color: var(--m-main);
+    }
+    .modal-body {
+      padding: 14px;
+      overflow: auto;
+      text-align: center;
+      background: #f4f6f9;
+    }
+    body.theme-dark .modal-body { background: #0c1118; }
+    .modal-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+      display: block;
+      margin: 0 auto;
+    }
+    .modal-foot {
+      padding: 11px 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.2px;
+      color: var(--muted);
+      background: var(--paper);
+    }
+    .modal-foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-weight: 700;
     }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -1712,7 +1845,10 @@
                 과제: <strong>AIMS, 글로컬랩, 기초연구실(BRL), 지역거점AX</strong>
               </div>
               <div class="foot-box">
-                <span class="foot-box-label">2045 National Frontier Alignment</span>
+                <span class="foot-box-label">
+                  <span>2045 National Frontier Alignment</span>
+                  <a class="frontier-mini-btn" href="./assets/2045-30-future-technologies.jpg" data-open-frontier>30대 목록 보기 ↗</a>
+                </span>
                 <strong>#4</strong> 인간공존형 범용 휴머노이드 (장기 해마)<br/>
                 <strong>#1</strong> 경험 기반 자율진화 · <strong>#20</strong> 스스로 바뀌는 도시공간 (4D 공유기억)
               </div>
@@ -1781,7 +1917,10 @@
                 과제: <strong>AIMS, 산업부 RFM 휴머노이드, AI스타펠로우십, 이노코어</strong>
               </div>
               <div class="foot-box">
-                <span class="foot-box-label">2045 National Frontier Alignment</span>
+                <span class="foot-box-label">
+                  <span>2045 National Frontier Alignment</span>
+                  <a class="frontier-mini-btn" href="./assets/2045-30-future-technologies.jpg" data-open-frontier>30대 목록 보기 ↗</a>
+                </span>
                 <strong>#4</strong> 인간공존형 범용 휴머노이드 (암묵 의도·안전 실행 계약)<br/>
                 <strong>#9</strong> 뇌-AI 융합 지능 (저대역폭 의도-행동 인터페이스 협업)
               </div>
@@ -1844,7 +1983,10 @@
                 과제: <strong>산업부 RFM 휴머노이드, DGIST 스타트업, 지역거점AX, 산학실증</strong>
               </div>
               <div class="foot-box">
-                <span class="foot-box-label">2045 National Frontier Alignment</span>
+                <span class="foot-box-label">
+                  <span>2045 National Frontier Alignment</span>
+                  <a class="frontier-mini-btn" href="./assets/2045-30-future-technologies.jpg" data-open-frontier>30대 목록 보기 ↗</a>
+                </span>
                 <strong>#6</strong> 초지능 검증·감독 (Physical AI 버전)<br/>
                 <strong>#1</strong> 배포 시점 자기교정 · <strong>#10/#19/#23</strong> 극한 환경 신뢰성 검증
               </div>
@@ -1860,17 +2002,17 @@
           <h2>5-Year Plan &amp; Portfolio Convergence (2027–2032)</h2>
         </div>
         <p class="rs-lead" data-lang="ko">
-          본 문서는 <strong>2027년부터 2032년까지의 APRL 5개년 연구 계획(5-Year Research Plan)</strong>입니다. 현재 수행 중인 장기 과제군을 서로 다른 프로젝트로 흩어지게 두지 않고, 하나의 <strong>MTV (Memory–Trust–Verification) Stack</strong>으로 수렴시켜 2045 미래기술 핵심 난제(#4·#6·#1·#20)의 결정적 원천기술을 5년 내 확보합니다.
+          본 문서는 <strong>2027년부터 2032년까지의 APRL 5개년 연구 계획(5-Year Research Plan)</strong>입니다. 현재 수행 중인 장기 과제군을 서로 다른 프로젝트로 흩어지게 두지 않고, 하나의 <strong>MTV (Memory–Trust–Verification) Stack</strong>으로 수렴시켜 <a class="frontier-link" href="./assets/2045-30-future-technologies.jpg" data-open-frontier>2045 미래기술 핵심 난제(#4·#6·#1·#20)</a>의 결정적 원천기술을 5년 내 확보합니다.
         </p>
         <p class="rs-lead" data-lang="en">
-          This statement defines <strong>APRL’s 5-Year Research Plan (2027–2032)</strong>. All ongoing research grants converge onto a unified <strong>MTV (Memory–Trust–Verification) Stack</strong>, compounding shared data, theory, and runtime infrastructure toward four national frontier targets (#4, #6, #1, #20).
+          This statement defines <strong>APRL’s 5-Year Research Plan (2027–2032)</strong>. All ongoing research grants converge onto a unified <strong>MTV (Memory–Trust–Verification) Stack</strong>, compounding shared data, theory, and runtime infrastructure toward <a class="frontier-link" href="./assets/2045-30-future-technologies.jpg" data-open-frontier>four national 2045 frontier targets (#4, #6, #1, #20)</a>.
         </p>
 
         <!-- FIGURE 3 SVG -->
         <div class="diagram-frame">
           <div class="diagram-caption-bar">
             <strong>Figure 3. 5-Year Portfolio Convergence: Ongoing Grants → MTV Stack → 2045 Frontier</strong>
-            <span>One experimental spine, 5-year compounding roadmap (2027–2032)</span>
+            <a class="frontier-mini-btn" href="./assets/2045-30-future-technologies.jpg" data-open-frontier>참고 2 · 30대 미래기술 후보(안) 표 보기 ↗</a>
           </div>
           <svg viewBox="0 0 980 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5-Year Portfolio Convergence Pipeline">
             <defs>
@@ -2058,6 +2200,29 @@
     </div>
   </footer>
 
+  <!-- LIGHTBOX MODAL: 2045 30 Future Technologies Table -->
+  <div class="modal-backdrop" id="frontier-modal" role="dialog" aria-modal="true" aria-labelledby="frontier-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="frontier-modal-title">참고 2 · 2045 과학기술 프론티어 전략 — 30대 미래기술 후보(안)</h3>
+          <p>APRL 핵심 대응: #1 자율진화형 범용지능 · #4 인간공존형 범용 휴머노이드 · #6 초지능 검증·감독 · #20 스스로 바뀌는 도시공간</p>
+        </div>
+        <button type="button" class="modal-close" id="frontier-modal-close" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <img src="./assets/2045-30-future-technologies.jpg" alt="대한민국 2045 과학기술 프론티어 전략 30대 미래기술 후보(안) 전체 목록" loading="lazy" />
+      </div>
+      <div class="modal-foot">
+        <span>출처: 과학기술정보통신부 · 2045 과학기술 프론티어 전략위원회</span>
+        <div class="modal-foot-links">
+          <a href="./assets/2045-30-future-technologies.jpg" target="_blank" rel="noopener">원본 이미지 새 탭 ↗</a>
+          <a href="https://www.korea.kr/totalSearch.do?srchWord=2045+%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0+%ED%94%84%EB%A1%A0%ED%8B%B0%EC%96%B4+%EC%A0%84%EB%9E%B5" target="_blank" rel="noopener">정책브리핑 관련 자료 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./assets/katex/katex.min.js"></script>
   <script src="./assets/katex/contrib/auto-render.min.js"></script>
   <script>
@@ -2154,6 +2319,31 @@
       });
     }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
     sections.forEach(sec => observer.observe(sec));
+
+    // 5. Lightbox Modal for 2045 30 Future Technologies Table
+    const frontierModal = document.getElementById('frontier-modal');
+    const frontierClose = document.getElementById('frontier-modal-close');
+    function openFrontierModal(e) {
+      if (e) e.preventDefault();
+      frontierModal.hidden = false;
+      requestAnimationFrame(() => frontierModal.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+    }
+    function closeFrontierModal() {
+      frontierModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      setTimeout(() => { frontierModal.hidden = true; }, 160);
+    }
+    document.querySelectorAll('[data-open-frontier]').forEach(el => {
+      el.addEventListener('click', openFrontierModal);
+    });
+    frontierClose.addEventListener('click', closeFrontierModal);
+    frontierModal.addEventListener('click', (e) => {
+      if (e.target === frontierModal) closeFrontierModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !frontierModal.hidden) closeFrontierModal();
+    });
   </script>
 </body>
 </html>
