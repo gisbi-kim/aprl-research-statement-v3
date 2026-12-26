@@ -1,0 +1,2158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Research Statement v3.0 — MTV (Memory–Trust–Verification) | APRL, DGIST</title>
+  <meta name="description" content="APRL Research Statement v3.0: The Memory–Trust–Verification (MTV) architecture for trustworthy, self-evolving Physical AI." />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/aprl-avatar-32.png" />
+
+  <!-- Fonts aligned with team-aprl.github.io -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <!-- Local bundled KaTeX (works offline & across all browsers/webviews with zero CDN dependency) -->
+  <link rel="stylesheet" href="./assets/katex/katex.min.css" />
+
+  <style>
+    /* =====================================================================
+       APRL Brand Color Singleton & Calm Editorial Research Statement System
+       Aligned with team-aprl.github.io + aprl-research-vision + SSI v2.1
+       ===================================================================== */
+    :root {
+      --aprl-brand: #1e7cf8;
+      --aprl-brand-dark: #1261cb;
+      --aprl-brand-warm: #ff7a1a;
+      --aprl-brand-mid: #5b6cf9;
+      --aprl-navy: #1b223c;
+      --aprl-spectrum-bar: linear-gradient(90deg, #1e7cf8 0%, #5b6cf9 48%, #ff7a1a 100%);
+
+      --canvas: #fafaf8;
+      --paper: #ffffff;
+      --surface-subtle: #f5f8fc;
+      --ink: #1b223c;
+      --ink-2: #313d54;
+      --muted: #566476;
+      --faint: #7c899c;
+      --line: #dde4ee;
+      --line-soft: #ebeff5;
+      --line-strong: #c5d0df;
+
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(27, 34, 60, 0.08);
+      --shadow-sm: 0 4px 16px rgba(27, 34, 60, 0.045);
+      --shadow-md: 0 14px 36px rgba(27, 34, 60, 0.08);
+
+      /* MTV Semantic Accents */
+      --m-main: #1868c7;
+      --m-soft: #eef5ff;
+      --m-line: #bdd7fb;
+
+      --t-main: #0e7c6b;
+      --t-soft: #eaf8f5;
+      --t-line: #b0e2d8;
+
+      --v-main: #d65529;
+      --v-soft: #fff2ec;
+      --v-line: #f3c6b5;
+
+      --wide: 1140px;
+    }
+
+    body.theme-dark {
+      --canvas: #0c1118;
+      --paper: #121822;
+      --surface-subtle: #17202d;
+      --ink: #ecf1f8;
+      --ink-2: #cbd5e3;
+      --muted: #9aa8bc;
+      --faint: #78869b;
+      --line: #273244;
+      --line-soft: #1e2837;
+      --line-strong: #394861;
+
+      --glass-bg: rgba(16, 22, 32, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.35);
+
+      --m-main: #6eb0ff;
+      --m-soft: #14243b;
+      --m-line: #244570;
+
+      --t-main: #5cd4bf;
+      --t-soft: #102a27;
+      --t-line: #1f544d;
+
+      --v-main: #ff8c61;
+      --v-soft: #311c15;
+      --v-line: #663526;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      max-width: 100%;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.78;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    a {
+      color: var(--m-main);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* ========== INSTITUTION BAR + GLASSY LAB HEADER ========== */
+    .institution-bar {
+      background: var(--aprl-navy);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .header-inner {
+      max-width: var(--wide);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .institution-inner { min-height: 34px; }
+    .institution-bar a {
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+    }
+    .inst-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .inst-right a { color: rgba(255, 255, 255, 0.84); font-weight: 600; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .site-header::after {
+      content: "";
+      display: block;
+      height: 2px;
+      background: var(--aprl-spectrum-bar);
+      opacity: 0.85;
+    }
+    .lab-header { min-height: 64px; }
+    .lab-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .lab-mark img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .lab-title-block strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .lab-title-block small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .header-nav a {
+      color: var(--muted);
+      padding: 4px 0;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .header-nav a:hover,
+    .header-nav a.active {
+      color: var(--ink);
+      border-bottom-color: var(--aprl-brand);
+      text-decoration: none;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+    }
+    .seg-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 140ms ease;
+    }
+    .seg-toggle button.is-active {
+      background: var(--aprl-brand);
+      color: #fff;
+    }
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--aprl-brand);
+      color: var(--m-main);
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero-wrap {
+      background:
+        radial-gradient(circle at 86% 12%, rgba(30, 124, 248, 0.11), transparent 34%),
+        radial-gradient(circle at 10% 88%, rgba(255, 122, 26, 0.08), transparent 30%),
+        var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner {
+      max-width: var(--wide);
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 24px 48px;
+      overflow-x: clip;
+    }
+
+    /* Version Lineage Ribbon */
+    .version-ribbon {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      max-width: 100%;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      margin-bottom: 24px;
+      font-size: 12px;
+    }
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .ver-pill:hover { color: var(--ink); text-decoration: none; }
+    .ver-pill.is-current {
+      background: var(--aprl-navy);
+      color: #ffffff;
+      font-weight: 750;
+    }
+    body.theme-dark .ver-pill.is-current { background: var(--aprl-brand); }
+    .ver-arrow { color: var(--faint); font-weight: 700; }
+
+    .hero-kicker {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--m-main);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Pretendard Variable", sans-serif;
+      font-size: clamp(1.55rem, 4.1vw, 3.2rem);
+      font-weight: 850;
+      line-height: 1.15;
+      letter-spacing: -0.036em;
+      color: var(--ink);
+      max-width: 100%;
+      text-wrap: balance;
+    }
+    .hero-title .hero-title-main {
+      display: block;
+    }
+    .hero-title .hero-title-sub {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(1.1rem, 2.25vw, 1.78rem);
+      font-weight: 760;
+      line-height: 1.34;
+      letter-spacing: -0.026em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    h2, h3 { text-wrap: balance; }
+    .hero-title .grad {
+      background: linear-gradient(110deg, #1e7cf8 0%, #0e7c6b 52%, #e05a2b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    body.theme-dark .hero-title .grad {
+      background: linear-gradient(110deg, #74b4ff 0%, #5cd4bf 52%, #ff9366 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      margin: 18px 0 0;
+      max-width: 840px;
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.66;
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--faint);
+    }
+    .hero-meta strong { color: var(--ink-2); font-weight: 700; }
+
+    /* Continuity Lead Note inside Hero */
+    .continuity-strip {
+      margin-top: 26px;
+      padding: 15px 20px;
+      border-radius: 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.64;
+    }
+    .continuity-strip strong { color: var(--ink); }
+
+    /* 3-Column Triad Cards */
+    .triad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .triad-card {
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      border-top: 3px solid var(--m-main);
+    }
+    .triad-card + .triad-card { border-left: 1px solid var(--line-soft); }
+    .triad-card.is-m { border-top-color: var(--m-main); }
+    .triad-card.is-t { border-top-color: var(--t-main); }
+    .triad-card.is-v { border-top-color: var(--v-main); }
+
+    .triad-tag {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .triad-card.is-m .triad-tag { color: var(--m-main); }
+    .triad-card.is-t .triad-tag { color: var(--t-main); }
+    .triad-card.is-v .triad-tag { color: var(--v-main); }
+
+    .triad-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .triad-card .engine {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .triad-card p {
+      margin: 12px 0 14px;
+      font-size: 13.7px;
+      line-height: 1.58;
+      color: var(--ink-2);
+    }
+    .triad-kv {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .triad-kv a { font-weight: 700; white-space: nowrap; }
+
+    /* Master Equation Callout */
+    .master-eq-box {
+      margin-top: 22px;
+      padding: 18px 24px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--aprl-brand);
+    }
+    .master-eq-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .master-eq-head span {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--m-main);
+    }
+    .master-eq-head small {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .eq-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      text-align: center;
+      padding: 4px 0;
+    }
+    .master-eq-caption {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ========== MAIN TWO-COLUMN EDITORIAL LAYOUT ========== */
+    .main-layout {
+      max-width: var(--wide);
+      margin: 0 auto;
+      padding: 44px 24px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 232px;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .article-col { min-width: 0; }
+
+    /* Sticky Right TOC */
+    .toc-aside {
+      position: sticky;
+      top: 94px;
+      padding: 18px 18px 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 12.8px;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-list a {
+      display: block;
+      padding: 5px 9px;
+      border-radius: 7px;
+      color: var(--muted);
+      font-weight: 550;
+      line-height: 1.38;
+      border-left: 2px solid transparent;
+      transition: all 130ms ease;
+    }
+    .toc-list a:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+      text-decoration: none;
+    }
+    .toc-list a.is-active {
+      color: var(--m-main);
+      background: var(--m-soft);
+      border-left-color: var(--m-main);
+      font-weight: 750;
+    }
+    .toc-divider {
+      height: 1px;
+      background: var(--line-soft);
+      margin: 12px 0;
+    }
+    .toc-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.8px;
+    }
+    .toc-links a { color: var(--muted); font-weight: 600; }
+    .toc-links a:hover { color: var(--m-main); }
+
+    /* Sections */
+    .rs-section {
+      margin-bottom: 58px;
+      scroll-margin-top: 94px;
+    }
+    .rs-section-head {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rs-eyebrow {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--m-main);
+      margin-bottom: 5px;
+    }
+    .rs-section h2 {
+      margin: 0;
+      font-size: 1.58rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .rs-lead {
+      margin: 0 0 18px;
+      color: var(--ink-2);
+      font-size: 15.6px;
+      line-height: 1.76;
+    }
+
+    /* 00 · Motivating Questions */
+    .mq-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .mq-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--line-soft);
+      align-items: start;
+    }
+    .mq-idx {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 850;
+      color: var(--aprl-brand);
+      padding-top: 2px;
+    }
+    .mq-body p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 520;
+      line-height: 1.62;
+    }
+    .mq-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mq-tag {
+      font-size: 11px;
+      font-weight: 750;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .mq-tag.m { background: var(--m-soft); color: var(--m-main); }
+    .mq-tag.t { background: var(--t-soft); color: var(--t-main); }
+    .mq-tag.v { background: var(--v-soft); color: var(--v-main); }
+
+    /* Diagram Card */
+    .diagram-frame {
+      margin: 20px 0 24px;
+      padding: 18px 18px 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .diagram-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .diagram-caption-bar strong {
+      font-size: 13.5px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .diagram-caption-bar span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .diagram-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive SVG Node Highlight */
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: filter 150ms ease;
+    }
+    .svg-interactive-node:hover {
+      filter: drop-shadow(0 6px 14px rgba(27, 34, 60, 0.16));
+    }
+    .loop-inspector {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .insp-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .insp-tab {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .insp-tab.is-active[data-node="M"] { background: var(--m-main); color: #fff; border-color: var(--m-main); }
+    .insp-tab.is-active[data-node="T"] { background: var(--t-main); color: #fff; border-color: var(--t-main); }
+    .insp-tab.is-active[data-node="V"] { background: var(--v-main); color: #fff; border-color: var(--v-main); }
+    .insp-content h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .insp-content p {
+      margin: 0 0 8px;
+      font-size: 13.4px;
+      color: var(--ink-2);
+      line-height: 1.56;
+    }
+    .insp-content p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 18px 0;
+      background: var(--paper);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.6px;
+    }
+    thead th {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-weight: 800;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.6px;
+    }
+    thead th.th-v3 {
+      background: var(--m-soft);
+      color: var(--m-main);
+    }
+    tbody td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--ink-2);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    tbody td:first-child {
+      font-weight: 750;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tbody td.td-v3 {
+      background: color-mix(in srgb, var(--m-soft) 45%, var(--paper));
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* SSI-to-MTV Bridge Sub-box */
+    .bridge-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+    .bridge-box h3 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .bridge-rows {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .bridge-item {
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: var(--paper);
+      border: 1px solid var(--line-soft);
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    .bridge-item strong { display: block; margin-bottom: 4px; font-size: 12.5px; }
+    .bridge-item.m strong { color: var(--m-main); }
+    .bridge-item.t strong { color: var(--t-main); }
+    .bridge-item.v strong { color: var(--v-main); }
+
+    /* Without M / T / V 3-col cards */
+    .tri-note-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .tri-note {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      font-size: 13.2px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .tri-note .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+    }
+
+    /* Pillar Deep-Dive Blocks */
+    .pillar-panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+    }
+    .pillar-banner {
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .pillar-panel.m .pillar-banner { background: var(--m-soft); border-bottom-color: var(--m-line); }
+    .pillar-panel.t .pillar-banner { background: var(--t-soft); border-bottom-color: var(--t-line); }
+    .pillar-panel.v .pillar-banner { background: var(--v-soft); border-bottom-color: var(--v-line); }
+
+    .pillar-id {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .pillar-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .pillar-panel.m .pillar-badge { background: var(--m-main); }
+    .pillar-panel.t .pillar-badge { background: var(--t-main); }
+    .pillar-panel.v .pillar-badge { background: var(--v-main); }
+
+    .pillar-id h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 820;
+      color: var(--ink);
+    }
+    .pillar-id .sub-engine {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .pillar-panel.m .sub-engine { color: var(--m-main); }
+    .pillar-panel.t .sub-engine { color: var(--t-main); }
+    .pillar-panel.v .sub-engine { color: var(--v-main); }
+
+    .role-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 750;
+      color: var(--ink-2);
+    }
+
+    .pillar-content { padding: 20px 22px 24px; }
+
+    .ssi-quote {
+      margin: 0 0 16px;
+      padding: 13px 16px;
+      border-left: 3.5px solid var(--aprl-brand);
+      background: var(--surface-subtle);
+      border-radius: 0 9px 9px 0;
+      font-size: 14.8px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.58;
+    }
+    .pillar-panel.t .ssi-quote { border-left-color: var(--t-main); }
+    .pillar-panel.v .ssi-quote { border-left-color: var(--v-main); }
+
+    .pillar-prose {
+      margin: 0 0 15px;
+      font-size: 14.4px;
+      color: var(--ink-2);
+      line-height: 1.68;
+    }
+
+    .vocab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .vchip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-2);
+    }
+    .pillar-panel.m .vchip.verb { background: var(--m-main); color: #fff; border-color: var(--m-main); }
+    .pillar-panel.t .vchip.verb { background: var(--t-main); color: #fff; border-color: var(--t-main); }
+    .pillar-panel.v .vchip.verb { background: var(--v-main); color: #fff; border-color: var(--v-main); }
+
+    .math-card {
+      margin: 16px 0;
+      padding: 15px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+    .pillar-panel.m .math-card { border-left: 4px solid var(--m-main); }
+    .pillar-panel.t .math-card { border-left: 4px solid var(--t-main); }
+    .pillar-panel.v .math-card { border-left: 4px solid var(--v-main); }
+    .math-card-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .math-card .eq-scroll { font-size: 0.96em; }
+    .math-explain {
+      margin: 8px 0 0;
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .pillar-foot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .foot-box {
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      font-size: 13.1px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+    .foot-box-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 5px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--line) 42%, transparent);
+    }
+
+    /* Roadmap Phases */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .phase-card {
+      padding: 18px 18px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .phase-period {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11.5px;
+      font-weight: 850;
+      color: var(--m-main);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .phase-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .phase-card p {
+      margin: 0;
+      font-size: 13.3px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    /* Closing Statement & Reading Pathway */
+    .closing-box {
+      padding: 28px 30px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #102542 0%, #154572 62%, #135963 100%);
+      color: #ffffff;
+    }
+    .closing-box .c-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ed4f3;
+      margin-bottom: 10px;
+    }
+    .closing-box blockquote {
+      margin: 0 0 14px;
+      font-size: 17.5px;
+      font-weight: 680;
+      line-height: 1.58;
+      color: #ffffff;
+    }
+    .closing-box .c-sub {
+      margin: 0;
+      font-size: 14px;
+      color: #cde3f5;
+      line-height: 1.65;
+    }
+    .closing-motto {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #e6f4ff;
+    }
+
+    .pathway-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .pathway-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .pathway-link:hover {
+      border-color: var(--aprl-brand);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .pathway-link small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .pathway-link strong { font-size: 13.8px; color: var(--ink); }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 26px 24px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: var(--wide);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Language switching helper */
+    [data-lang="en"] { display: none !important; }
+    body.lang-en [data-lang="ko"] { display: none !important; }
+    body.lang-en [data-lang="en"] { display: block !important; }
+    body.lang-en span[data-lang="en"]:not(.hero-title-sub),
+    body.lang-en a[data-lang="en"] { display: inline !important; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .main-layout { grid-template-columns: minmax(0, 1fr); }
+      .toc-aside { display: none; }
+      .header-nav { display: none; }
+    }
+    @media (max-width: 760px) {
+      .header-inner { padding: 0 16px; }
+      .hero-inner { padding: 28px 16px 34px; }
+      .main-layout { padding: 28px 16px 60px; }
+      .inst-right { display: none; }
+      .icon-btn[onclick] { display: none; }
+      .version-ribbon { border-radius: 14px; padding: 8px 10px; font-size: 11.2px; }
+      .triad-grid, .bridge-rows, .tri-note-grid, .pillar-foot-grid, .phase-grid, .pathway-links {
+        grid-template-columns: 1fr;
+      }
+      .triad-card + .triad-card { border-left: 0; border-top: 1px solid var(--line-soft); }
+      .loop-inspector { grid-template-columns: 1fr; }
+      .insp-tabs { flex-direction: row; flex-wrap: wrap; }
+    }
+
+    @media print {
+      .institution-bar, .site-header, .toc-aside, .header-controls, .insp-tabs { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .main-layout { display: block; padding: 12px 0; }
+      .diagram-frame, .pillar-panel, .phase-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INSTITUTION BAR -->
+  <div class="institution-bar">
+    <div class="header-inner institution-inner">
+      <a href="https://www.dgist.ac.kr/eng/" target="_blank" rel="noopener">Daegu Gyeongbuk Institute of Science &amp; Technology (DGIST)</a>
+      <div class="inst-right">
+        <a href="https://team-aprl.github.io/" target="_blank" rel="noopener">APRL Home ↗</a>
+        <a href="https://team-aprl.github.io/research.html" target="_blank" rel="noopener">Research ↗</a>
+        <a href="https://team-aprl.github.io/publications.html" target="_blank" rel="noopener">Publications ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY LAB HEADER -->
+  <header class="site-header">
+    <div class="header-inner lab-header">
+      <a class="lab-mark" href="#top">
+        <img src="./assets/aprl-avatar-thumb.webp" alt="APRL logo" width="38" height="38" />
+        <div class="lab-title-block">
+          <strong>APRL</strong>
+          <small>Research Statement v3.0</small>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Research Statement sections">
+        <a href="#motivation">Questions</a>
+        <a href="#trilogy">v1→v3</a>
+        <a href="#architecture">MTV Loop</a>
+        <a href="#pillar-m">Memory</a>
+        <a href="#pillar-t">Trust</a>
+        <a href="#pillar-v">Verification</a>
+        <a href="#roadmap">5-Year Plan</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="seg-toggle" role="group" aria-label="Language switch">
+          <button type="button" id="btn-ko" class="is-active">한국어</button>
+          <button type="button" id="btn-en">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark/Light Theme">Dark</button>
+        <button type="button" class="icon-btn" onclick="window.print()" title="Print or Save PDF">PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero-wrap">
+    <div class="hero-inner">
+      <div class="version-ribbon" aria-label="Research Statement version lineage">
+        <a class="ver-pill" href="#trilogy">v1.0 · Experience 2.0 (2024)</a>
+        <span class="ver-arrow">→</span>
+        <a class="ver-pill" href="https://gisbi-kim.github.io/situated-spatial-intelligence/" target="_blank" rel="noopener">v2.0 / v2.1 · Situated Spatial Intelligence (2026) ↗</a>
+        <span class="ver-arrow">→</span>
+        <span class="ver-pill is-current">v3.0 · MTV (Memory–Trust–Verification)</span>
+      </div>
+
+      <div class="hero-kicker">APRL Research Statement · Version 3.0 · 5-Year Research Plan (2027–2032)</div>
+      <h1 class="hero-title">
+        <span class="hero-title-main grad">MTV: Memory–Trust–Verification</span>
+        <span class="hero-title-sub" data-lang="ko">신뢰하고 스스로 진화하는 Physical AI의 핵심 아키텍처</span>
+        <span class="hero-title-sub" data-lang="en">Architectural Foundations for Trustworthy, Self-Evolving Physical AI</span>
+      </h1>
+
+      <p class="hero-subtitle" data-lang="ko">
+        지도(Map)는 최종 산출물이 아니다. APRL은 변화하는 현실에서 로봇이 살아있는 공간기억을 유지하고(<strong>Memory</strong>), 불확실성과 인간 의도를 보정된 실행 계약으로 전환하며(<strong>Trust</strong>), 물리적 실행 결과를 실시간으로 검증·감독해 스스로 진화하게 하는(<strong>Verification</strong>) <strong>MTV (Memory–Trust–Verification) Stack</strong>을 연구합니다.
+      </p>
+      <p class="hero-subtitle" data-lang="en">
+        The map is not the product. APRL builds the <strong>MTV (Memory–Trust–Verification) Stack</strong> for Physical AI—enabling robots to maintain living spatial memory, turn epistemic uncertainty and ambiguous human intent into calibrated action contracts, and continuously verify and revise their understanding through real-world execution.
+      </p>
+
+      <div class="hero-meta">
+        <span><strong>Lab:</strong> Autonomy &amp; Perceptual Robotics Lab (APRL), DGIST</span>
+        <span><strong>PI:</strong> Giseop Kim</span>
+        <span><strong>Version:</strong> Research Statement v3.0 (Sequel to v2.1 SSI)</span>
+        <span><strong>Horizon:</strong> 2027–2032 (5-Year Plan · 5개년 계획)</span>
+      </div>
+
+      <!-- Integrated Continuity Statement (Trilogy, Not a Reset + Engineering Definition of Trust) -->
+      <div class="continuity-strip" data-lang="ko">
+        <strong>The Trilogy, Not a Reset:</strong> v1(<em>Experience 2.0</em>)은 로봇이 무엇을 구축해야 하는지를 물었고, v2/v2.1(<em>Persistent·Intent-Grounded·Resilient &amp; Situated Spatial Intelligence</em>)은 그 이해가 갖추어야 할 성질과 5대 축(GSI·RGP·ASM·CSI·ESI)을 정립했습니다. v3는 그 성질들을 실제 시스템으로 실현하는 세 아키텍처 계층—<strong>MTV (Memory–Trust–Verification) Stack</strong>—을 정식화합니다. 특히 APRL에서 <strong>Trust</strong>는 주관적 호감이나 추상적 윤리가 아니라, <em>불확실성·인간 의도·물리적 실행 가능성을 연결하는 보정된 공학적 계약(Calibrated Action Contract)</em>으로 정의됩니다.
+      </div>
+      <div class="continuity-strip" data-lang="en">
+        <strong>The Trilogy, Not a Reset:</strong> v1 (<em>Experience 2.0</em>) asked what shared world understanding robots should build; v2/v2.1 (<em>Situated Spatial Intelligence</em>) defined the qualities and five spatial axes (GSI·RGP·ASM·CSI·ESI) it must exhibit. v3 formalizes the three operational architectural layers—the <strong>MTV (Memory–Trust–Verification) Stack</strong>—that make it real. In APRL, <strong>Trust</strong> is not a subjective sentiment; it is a <em>calibrated engineering contract connecting epistemic uncertainty, human intent, and physical executability</em>.
+      </div>
+
+      <!-- 3-Column Triad Cards -->
+      <div class="triad-grid">
+        <article class="triad-card is-m">
+          <span class="triad-tag">M · What the robot retains</span>
+          <h3>Memory</h3>
+          <div class="engine">Spatial Memory Lifecycle Engine</div>
+          <p data-lang="ko">변화하는 세계의 경험을 저장하고, 변동성과 출처에 따라 갱신·망각하며, 이종 로봇 간에 공유하는 살아있는 공간기억 계층.</p>
+          <p data-lang="en">Retains, updates, selectively forgets, and shares spatio-temporal experience with explicit volatility and provenance across heterogeneous robots.</p>
+          <div class="triad-kv">
+            <span>Retain · Update · Forget · Share</span>
+            <a href="#pillar-m">Details ↓</a>
+          </div>
+        </article>
+
+        <article class="triad-card is-t">
+          <span class="triad-tag">T · What the robot commits to</span>
+          <h3>Trust</h3>
+          <div class="engine">Calibrated Trust &amp; Action Contract Layer</div>
+          <p data-lang="ko">기억의 불확실성과 암묵적 인간 의도를 보정해, 실행 가능한 공학적 계약(Action Contract)과 최소 비용 질문(Clarification)으로 정렬하는 계층.</p>
+          <p data-lang="en">Defines Trust as a calibrated contract—turning uncertain memory and implicit human intent into risk-bounded executable commitments with selective clarification.</p>
+          <div class="triad-kv">
+            <span>Calibrate · Ground · Clarify · Contract</span>
+            <a href="#pillar-t">Details ↓</a>
+          </div>
+        </article>
+
+        <article class="triad-card is-v">
+          <span class="triad-tag">V · What the world confirms</span>
+          <h3>Verification</h3>
+          <div class="engine">Physical AI Stress-Test &amp; Runtime Verifier</div>
+          <p data-lang="ko">거대 모델과 정책이 현실에서 조용히 깨지는 조건을 사전에 드러내고, 배포 시점에 감독·복구하여 기억을 교정하는 계층.</p>
+          <p data-lang="en">Exposes hidden real-world failure axes through stress-test science and supervises closed-loop execution to recover and revise memory.</p>
+          <div class="triad-kv">
+            <span>Stress-Test · Verify · Supervise · Recover</span>
+            <a href="#pillar-v">Details ↓</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Master Equation -->
+      <div class="master-eq-box">
+        <div class="master-eq-head">
+          <span>Deployment-Time Physical Intelligence · MTV Loop Formulation</span>
+          <small>Intelligence does not live in weights alone.</small>
+        </div>
+        <div class="eq-scroll">
+          $$\mathcal{I}_t \;=\; \Phi\!\Big(\theta_{\text{prior}},\;\; o_t,\;\; \underbrace{\mathcal{M}_t}_{\text{Memory}},\;\; \underbrace{\mathcal{C}_t(\mathcal{M}_t, h_t, o_t)}_{\text{Trust / Action Contract}},\;\; \underbrace{\mathcal{V}_t(o_{t:t+H}, \mathcal{C}_t)}_{\text{Runtime Verification}}\Big)$$
+        </div>
+        <p class="master-eq-caption" data-lang="ko">
+          개방세계의 모든 변화와 실패를 사전 학습 가중치 $\theta_{\text{prior}}$ 안에 컴파일할 수 없다. 실제 로봇 지능 $\mathcal{I}_t$는 배포 시점에 <strong>기억($\mathcal{M}_t$)·신뢰 계약($\mathcal{C}_t$)·런타임 검증($\mathcal{V}_t$)</strong>이 맞물리는 <strong>MTV Loop</strong>로 존재한다.
+        </p>
+        <p class="master-eq-caption" data-lang="en">
+          Open-world change and failure cannot be pre-compiled into weights $\theta_{\text{prior}}$ alone. Real-world physical intelligence $\mathcal{I}_t$ emerges as a deployment-time <strong>MTV Loop</strong> combining living memory $\mathcal{M}_t$, calibrated action contracts $\mathcal{C}_t$, and runtime verification $\mathcal{V}_t$.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT + STICKY TOC -->
+  <div class="main-layout">
+    <main class="article-col">
+
+      <!-- 00 · MOTIVATING QUESTIONS -->
+      <section id="motivation" class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-eyebrow">00 · Motivation</span>
+          <h2>Motivating Questions</h2>
+        </div>
+        <p class="rs-lead" data-lang="ko">
+          APRL의 세 가지 출발 질문은 단일 모델의 크기만 키워서는 풀 수 없는 물리 세계의 구조적 난제입니다. 세 질문 모두 <strong>MTV (Memory–Trust–Verification) Stack</strong>이 폐루프로 작동할 때 비로소 현실에서 성립합니다.
+        </p>
+        <p class="rs-lead" data-lang="en">
+          APRL’s motivating questions represent structural bottlenecks of the physical world that cannot be solved by model scaling alone. Each requires the coordinated operation of the <strong>MTV (Memory–Trust–Verification) Stack</strong>.
+        </p>
+
+        <ol class="mq-list">
+          <li class="mq-item">
+            <span class="mq-idx">Q1</span>
+            <div class="mq-body">
+              <p>You have 100 heterogeneous robots and just one day. How would you get them to autonomously explore and understand an entire indoor–outdoor complex such as Incheon International Airport, COEX, Everland, or Lotte World Tower &amp; Mall?</p>
+              <div class="mq-tags">
+                <span class="mq-tag m">M · Cross-Embodiment Shared Memory &amp; Provenance</span>
+                <span class="mq-tag v">V · Scale &amp; Consistency Verification</span>
+              </div>
+            </div>
+          </li>
+          <li class="mq-item">
+            <span class="mq-idx">Q2</span>
+            <div class="mq-body">
+              <p>Imagine a humanoid robot standing at Seoul Station. How would you get it all the way to DGIST safely using public transportation?</p>
+              <div class="mq-tags">
+                <span class="mq-tag m">M · Long-Horizon Volatility-Aware Memory</span>
+                <span class="mq-tag t">T · Risk-Bounded Action Contract &amp; Asking</span>
+                <span class="mq-tag v">V · Runtime Supervision &amp; Failure Recovery</span>
+              </div>
+            </div>
+          </li>
+          <li class="mq-item">
+            <span class="mq-idx">Q3</span>
+            <div class="mq-body">
+              <p>What does agentic human–robot interactive navigation mean to you, and how would you bring it to life on a mobile manipulator?</p>
+              <div class="mq-tags">
+                <span class="mq-tag t">T · Implicit Intent Grounding &amp; Clarification</span>
+                <span class="mq-tag v">V · Policy–Executor Closed-Loop Verification</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 01 · THE TRILOGY & SSI CONVERGENCE -->
+      <section id="trilogy" class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-eyebrow">01 · Lineage &amp; Continuity</span>
+          <h2>The Trilogy: v1 → v2/v2.1 → v3 (MTV Stack)</h2>
+        </div>
+        <p class="rs-lead" data-lang="ko">
+          Research Statement v3.0은 연구 방향의 전환이 아니라 지난 3년간 축적된 APRL 연구 프로그램의 자연스러운 성숙입니다. v2.1 <strong>Situated Spatial Intelligence (SSI)</strong>의 다섯 축(<code>GSI</code>·<code>RGP</code>·<code>ASM</code>·<code>CSI</code>·<code>ESI</code>)은 사라지지 않고, 수학적 정식화와 시스템 구현이 가능한 세 개의 실행 계층—<strong>MTV (Memory–Trust–Verification) Stack</strong>—으로 정교하게 수렴합니다.
+        </p>
+        <p class="rs-lead" data-lang="en">
+          Research Statement v3.0 marks the natural maturation of APRL’s program rather than a pivot. All five axes of v2.1 <strong>Situated Spatial Intelligence (SSI)</strong> (<code>GSI</code>, <code>RGP</code>, <code>ASM</code>, <code>CSI</code>, <code>ESI</code>) are preserved and consolidated into three formal, buildable architectural engines: the <strong>MTV (Memory–Trust–Verification) Stack</strong>.
+        </p>
+
+        <!-- FIGURE 1 SVG -->
+        <div class="diagram-frame">
+          <div class="diagram-caption-bar">
+            <strong>Figure 1. APRL Research Statement Lineage (v1 → v2/v2.1 → v3 MTV Stack)</strong>
+            <span>Vision → Qualities &amp; 5 SSI Axes → 3 Formal Architectural Engines</span>
+          </div>
+          <svg viewBox="0 0 960 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="APRL Research Statement Evolution v1 to v3 MTV">
+            <defs>
+              <marker id="a-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7c899c"/></marker>
+              <marker id="a-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1868c7"/></marker>
+              <marker id="a-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0e7c6b"/></marker>
+              <marker id="a-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#d65529"/></marker>
+            </defs>
+
+            <text x="130" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6b7a8e" letter-spacing="0.9">v1.0 (2024–2025) · VISION</text>
+            <text x="455" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6b7a8e" letter-spacing="0.9">v2.0 / v2.1 (2026) · QUALITIES &amp; SSI</text>
+            <text x="795" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1868c7" letter-spacing="0.9">v3.0 (2027–2032) · MTV STACK</text>
+
+            <rect x="20" y="52" width="220" height="194" rx="12" fill="#f4f8fd" stroke="#bdd4ee" stroke-width="1.5"/>
+            <rect x="20" y="52" width="220" height="36" rx="12" fill="#1b223c"/>
+            <rect x="20" y="76" width="220" height="12" fill="#1b223c"/>
+            <text x="130" y="75" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff">Experience 2.0</text>
+            <text x="130" y="114" text-anchor="middle" font-size="12.5" font-weight="750" fill="#1b223c">Self-Evolving Robot Web</text>
+            <text x="130" y="138" text-anchor="middle" font-size="11" fill="#566476">Automated Experience</text>
+            <text x="130" y="154" text-anchor="middle" font-size="11" fill="#566476">Reconstruction Machine</text>
+            <line x1="48" y1="173" x2="212" y2="173" stroke="#d8e3ef" stroke-width="1"/>
+            <text x="130" y="195" text-anchor="middle" font-size="11" font-weight="750" fill="#1868c7">Core Question</text>
+            <text x="130" y="214" text-anchor="middle" font-size="10.8" fill="#313d54">“What shared world model</text>
+            <text x="130" y="230" text-anchor="middle" font-size="10.8" fill="#313d54">should robots build?”</text>
+
+            <path d="M 240 112 C 285 112, 290 74, 330 74" fill="none" stroke="#7c899c" stroke-width="1.5" marker-end="url(#a-slate)"/>
+            <path d="M 240 149 L 330 149" fill="none" stroke="#7c899c" stroke-width="1.5" marker-end="url(#a-slate)"/>
+            <path d="M 240 186 C 285 186, 290 224, 330 224" fill="none" stroke="#7c899c" stroke-width="1.5" marker-end="url(#a-slate)"/>
+
+            <rect x="338" y="44" width="234" height="60" rx="10" fill="#eef5ff" stroke="#1868c7" stroke-width="1.4"/>
+            <text x="455" y="68" text-anchor="middle" font-size="12.8" font-weight="800" fill="#1868c7">Persistent · GSI + ASM</text>
+            <text x="455" y="88" text-anchor="middle" font-size="10.8" fill="#3b5169">model space &amp; remember change</text>
+
+            <rect x="338" y="119" width="234" height="60" rx="10" fill="#eaf8f5" stroke="#0e7c6b" stroke-width="1.4"/>
+            <text x="455" y="143" text-anchor="middle" font-size="12.8" font-weight="800" fill="#0e7c6b">Intent-Grounded · CSI + ESI</text>
+            <text x="455" y="163" text-anchor="middle" font-size="10.8" fill="#2d5a53">share understanding &amp; align intent</text>
+
+            <rect x="338" y="194" width="234" height="60" rx="10" fill="#fff2ec" stroke="#d65529" stroke-width="1.4"/>
+            <text x="455" y="218" text-anchor="middle" font-size="12.8" font-weight="800" fill="#d65529">Resilient · RGP + ESI</text>
+            <text x="455" y="238" text-anchor="middle" font-size="10.8" fill="#6b3e30">ground reality, verify &amp; recover</text>
+
+            <path d="M 572 74 L 642 74" fill="none" stroke="#1868c7" stroke-width="2.2" marker-end="url(#a-m)"/>
+            <path d="M 572 149 L 642 149" fill="none" stroke="#0e7c6b" stroke-width="2.2" marker-end="url(#a-t)"/>
+            <path d="M 572 224 L 642 224" fill="none" stroke="#d65529" stroke-width="2.2" marker-end="url(#a-v)"/>
+
+            <rect x="650" y="40" width="290" height="68" rx="11" fill="#1868c7"/>
+            <text x="670" y="68" font-size="22" font-weight="900" fill="#a9d1ff">M</text>
+            <text x="703" y="65" font-size="14" font-weight="800" fill="#ffffff">Memory</text>
+            <text x="703" y="83" font-size="11" fill="#e0efff">Spatial Memory Lifecycle Engine</text>
+            <text x="703" y="98" font-size="10" fill="#b7d8ff">Volatility · Forgetting · Provenance · Sharing</text>
+
+            <rect x="650" y="115" width="290" height="68" rx="11" fill="#0e7c6b"/>
+            <text x="671" y="143" font-size="22" font-weight="900" fill="#a2f0e2">T</text>
+            <text x="703" y="140" font-size="14" font-weight="800" fill="#ffffff">Trust</text>
+            <text x="703" y="158" font-size="11" fill="#dbf7f2">Calibrated Trust &amp; Action Contract Layer</text>
+            <text x="703" y="173" font-size="10" fill="#b0ebe0">Calibration · Intent Grounding · Clarification</text>
+
+            <rect x="650" y="190" width="290" height="68" rx="11" fill="#d65529"/>
+            <text x="671" y="218" font-size="22" font-weight="900" fill="#ffd2c1">V</text>
+            <text x="703" y="215" font-size="14" font-weight="800" fill="#ffffff">Verification</text>
+            <text x="703" y="233" font-size="11" fill="#fde6dd">Physical AI Stress-Test &amp; Runtime Verifier</text>
+            <text x="703" y="248" font-size="10" fill="#f9c7b5">Stress-Test Science · Supervision · Recovery</text>
+
+            <text x="480" y="276" text-anchor="middle" font-size="11" font-style="italic" fill="#6b7a8e">
+              v2.1’s five SSI axes (GSI, RGP, ASM, CSI, ESI) converge seamlessly into the three architectural layers of the MTV Stack.
+            </text>
+          </svg>
+        </div>
+
+        <!-- Explicit SSI 5-Axis -> MTV Stack Bridge -->
+        <div class="bridge-box">
+          <h3>How v2.1 Situated Spatial Intelligence (5 Axes) Converges into the v3.0 MTV Stack</h3>
+          <div class="bridge-rows">
+            <div class="bridge-item m">
+              <strong>GSI + ASM → [M] Memory Engine</strong>
+              기하학적 공간 구성(<code>GSI</code>)과 변화하는 기억의 유지·갱신(<code>ASM</code>)이 출처·변동성·망각을 포함한 단일 메모리 생애주기 엔진으로 통합됩니다.
+            </div>
+            <div class="bridge-item t">
+              <strong>CSI + ESI (Contract) → [T] Trust Layer</strong>
+              인간과의 공간 이해 공유(<code>CSI</code>)와 의도의 실행 변환(<code>ESI</code>)이 보정된 불확실성과 실행 계약(Action Contract) 계층으로 정식화됩니다.
+            </div>
+            <div class="bridge-item v">
+              <strong>RGP + ESI (Runtime) → [V] Verification</strong>
+              현실 기반 신뢰성 검증(<code>RGP</code>)과 실행 중 오류 감지·복구(<code>ESI</code>)가 스트레스 테스트 과학 및 런타임 감독기로 격상됩니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>v1.0 (2024–2025)</th>
+                <th>v2.0 / v2.1 (2026)</th>
+                <th class="th-v3">v3.0 (2027–2032, 5-Year Plan)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>핵심 질문</td>
+                <td>Robot Web은 <em>무엇을 재구성</em>하는가?</td>
+                <td>Experience 2.0은 <em>어떤 성질과 5축</em>을 가져야 하는가?</td>
+                <td class="td-v3">신뢰·자율진화하는 Physical AI의 <strong>핵심 아키텍처 계층</strong>은 무엇인가?</td>
+              </tr>
+              <tr>
+                <td>중심 개념</td>
+                <td>Experience 2.0 (Shared World Model)</td>
+                <td>Persistent / Intent-Grounded / Resilient &amp; SSI 5축</td>
+                <td class="td-v3">MTV (Memory–Trust–Verification) Stack &amp; Loop</td>
+              </tr>
+              <tr>
+                <td>언어 성격</td>
+                <td>비전·개념 제안 (Vision)</td>
+                <td>요구 성질 + 개념적 축 (Qualities &amp; Taxonomy)</td>
+                <td class="td-v3">수학적 정식화 객체 + 실행 엔진 (Formal Objects &amp; Engines)</td>
+              </tr>
+              <tr>
+                <td>5개년 확장성</td>
+                <td>멀티로봇 매핑·로컬라이제이션</td>
+                <td>장기 내비게이션·인간-로봇 상호작용</td>
+                <td class="td-v3">휴머노이드(#4)·초지능 검증(#6)·자율진화(#1)·자율도시(#20) 표준</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 02 · CLOSED-LOOP ARCHITECTURE -->
+      <section id="architecture" class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-eyebrow">02 · Closed-Loop Architecture</span>
+          <h2>The MTV Loop (M → T → V → M)</h2>
+        </div>
+        <p class="rs-lead" data-lang="ko">
+          <strong>MTV (Memory–Trust–Verification)</strong>의 세 엔진은 독립된 모듈 나열이 아닌 <strong>하나의 닫힌 인식·계약·검증 루프(MTV Loop)</strong>로 작동합니다. 아래 아키텍처에서 <strong>[M] · [T] · [V]</strong>를 클릭해 각 계층의 입출력과 상호의존성을 확인할 수 있습니다.
+        </p>
+        <p class="rs-lead" data-lang="en">
+          The three layers of the <strong>MTV (Memory–Trust–Verification) Stack</strong> operate as a single closed epistemic-and-execution cycle (the <strong>MTV Loop</strong>). Select any block below to inspect its contract and interdependence.
+        </p>
+
+        <!-- FIGURE 2 INTERACTIVE SVG -->
+        <div class="diagram-frame">
+          <div class="diagram-caption-bar">
+            <strong>Figure 2. The MTV (Memory–Trust–Verification) Loop for Physical AI</strong>
+            <span>Click [M], [T], or [V] to inspect each architectural layer</span>
+          </div>
+          <svg viewBox="0 0 980 475" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MTV Closed-Loop System Pipeline">
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1b223c"/></marker>
+              <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#a86c10"/></marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1868c7"/></marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0e7c6b"/></marker>
+            </defs>
+
+            <!-- Top Inputs -->
+            <rect x="35" y="16" width="415" height="62" rx="10" fill="#fff8eb" stroke="#dfbe7b" stroke-width="1.5"/>
+            <text x="242" y="39" text-anchor="middle" font-size="12.2" font-weight="800" fill="#8f5b08">ROBOT WEB &amp; MULTI-MODAL OBSERVATIONS</text>
+            <text x="242" y="59" text-anchor="middle" font-size="10.5" fill="#5e4a22">Heterogeneous Robots · LiDAR / RGB / Mag / IMU · Repeated Traversals (oₜ)</text>
+
+            <rect x="530" y="16" width="415" height="62" rx="10" fill="#fff8eb" stroke="#dfbe7b" stroke-width="1.5"/>
+            <text x="737" y="39" text-anchor="middle" font-size="12.2" font-weight="800" fill="#8f5b08">PEOPLE &amp; IMPLICIT HUMAN INTENT</text>
+            <text x="737" y="59" text-anchor="middle" font-size="10.5" fill="#5e4a22">Ambiguous Language · Pointing · Floorplans · Context Constraints (hₜ)</text>
+
+            <!-- Input Arrows -->
+            <path d="M 171 78 L 171 124" fill="none" stroke="#a86c10" stroke-width="2" marker-end="url(#arr-gold)"/>
+            <text x="181" y="106" font-size="10.5" font-weight="700" fill="#8f5b08">new evidence uₜ</text>
+
+            <path d="M 530 62 C 500 62, 490 84, 490 124" fill="none" stroke="#a86c10" stroke-width="2" marker-end="url(#arr-gold)"/>
+            <text x="502" y="106" font-size="10.5" font-weight="700" fill="#8f5b08">implicit query hₜ</text>
+
+            <path d="M 809 78 L 809 124" fill="none" stroke="#a86c10" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-gold)"/>
+            <text x="819" y="106" font-size="10.5" font-weight="600" fill="#8f5b08">safety &amp; task spec</text>
+
+            <!-- ENGINE M -->
+            <g class="svg-interactive-node" data-select-node="M" tabindex="0" role="button" aria-label="Inspect Memory Engine">
+              <rect x="35" y="132" width="272" height="148" rx="13" fill="#eef5ff" stroke="#1868c7" stroke-width="2"/>
+              <rect x="35" y="132" width="272" height="38" rx="13" fill="#1868c7"/>
+              <rect x="35" y="158" width="272" height="12" fill="#1868c7"/>
+              <text x="171" y="156" text-anchor="middle" font-size="13.8" font-weight="850" fill="#ffffff">[M] MEMORY ENGINE</text>
+              <text x="171" y="191" text-anchor="middle" font-size="12" font-weight="800" fill="#1b223c">Spatial Memory Lifecycle</text>
+              <text x="171" y="210" text-anchor="middle" font-size="11" fill="#3a5268">Retain · Update · Forget · Share</text>
+              <rect x="48" y="222" width="246" height="44" rx="7" fill="#ffffff" stroke="#bdd7fb" stroke-width="1"/>
+              <text x="171" y="240" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1868c7">State Mₜ = {(eᵢ, πᵢ, νᵢ, τᵢ, κᵢ)}</text>
+              <text x="171" y="256" text-anchor="middle" font-size="9.8" fill="#566476">What the robot retains (Volatility &amp; Provenance)</text>
+            </g>
+
+            <!-- Arrow M -> T -->
+            <path d="M 307 206 L 347 206" fill="none" stroke="#1b223c" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+            <text x="327" y="197" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1b223c">Mₜ</text>
+
+            <!-- ENGINE T -->
+            <g class="svg-interactive-node" data-select-node="T" tabindex="0" role="button" aria-label="Inspect Trust Layer">
+              <rect x="354" y="132" width="272" height="148" rx="13" fill="#eaf8f5" stroke="#0e7c6b" stroke-width="2"/>
+              <rect x="354" y="132" width="272" height="38" rx="13" fill="#0e7c6b"/>
+              <rect x="354" y="158" width="272" height="12" fill="#0e7c6b"/>
+              <text x="490" y="156" text-anchor="middle" font-size="13.8" font-weight="850" fill="#ffffff">[T] TRUST LAYER</text>
+              <text x="490" y="191" text-anchor="middle" font-size="12" font-weight="800" fill="#1b223c">Calibrated Action Contract</text>
+              <text x="490" y="210" text-anchor="middle" font-size="11" fill="#2c5952">Calibrate · Ground · Clarify · Contract</text>
+              <rect x="367" y="222" width="246" height="44" rx="7" fill="#ffffff" stroke="#b0e2d8" stroke-width="1"/>
+              <text x="490" y="240" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0e7c6b">Contract Cₜ = ⟨aₜ, gₜ, Hₜ, p̂ₜ, Sₜ, E_obs, ρₜ⟩</text>
+              <text x="490" y="256" text-anchor="middle" font-size="9.8" fill="#566476">What the robot commits to (Ask-or-Act)</text>
+            </g>
+
+            <!-- Arrow T -> V -->
+            <path d="M 626 206 L 666 206" fill="none" stroke="#1b223c" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+            <text x="646" y="197" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1b223c">Cₜ</text>
+
+            <!-- ENGINE V -->
+            <g class="svg-interactive-node" data-select-node="V" tabindex="0" role="button" aria-label="Inspect Verification Engine">
+              <rect x="673" y="132" width="272" height="148" rx="13" fill="#fff2ec" stroke="#d65529" stroke-width="2"/>
+              <rect x="673" y="132" width="272" height="38" rx="13" fill="#d65529"/>
+              <rect x="673" y="158" width="272" height="12" fill="#d65529"/>
+              <text x="809" y="156" text-anchor="middle" font-size="13.8" font-weight="850" fill="#ffffff">[V] VERIFICATION ENGINE</text>
+              <text x="809" y="191" text-anchor="middle" font-size="12" font-weight="800" fill="#1b223c">Stress-Test &amp; Runtime Verifier</text>
+              <text x="809" y="210" text-anchor="middle" font-size="11" fill="#6b3e30">Stress-Test · Verify · Supervise · Recover</text>
+              <rect x="686" y="222" width="246" height="44" rx="7" fill="#ffffff" stroke="#f3c6b5" stroke-width="1"/>
+              <text x="809" y="240" text-anchor="middle" font-size="10.2" font-weight="700" fill="#d65529">Verdict yₜ ∈ {Confirmed, Violated, Uncertain}</text>
+              <text x="809" y="256" text-anchor="middle" font-size="9.8" fill="#566476">What the world confirms or falsifies</text>
+            </g>
+
+            <!-- Feedback Loop 2: V -> T -->
+            <path d="M 738 280 L 738 312 L 548 312 L 548 288" fill="none" stroke="#0e7c6b" stroke-width="1.7" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+            <rect x="562" y="299" width="164" height="22" rx="11" fill="#eaf8f5" stroke="#b0e2d8" stroke-width="1"/>
+            <text x="644" y="314" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0e7c6b">recalibrate risk bound α</text>
+
+            <!-- Physical Execution Box -->
+            <rect x="290" y="346" width="400" height="56" rx="10" fill="#1b223c"/>
+            <text x="490" y="370" text-anchor="middle" font-size="13" font-weight="850" fill="#ffffff">PHYSICAL WORLD EXECUTION</text>
+            <text x="490" y="389" text-anchor="middle" font-size="10.5" fill="#b7d7ec">Humanoid · Mobile Manipulator · AMR · Autonomous Aerial / City Fleet</text>
+
+            <!-- T -> Execution & Execution -> V -->
+            <path d="M 450 280 L 450 339" fill="none" stroke="#1b223c" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <text x="441" y="316" text-anchor="end" font-size="10.2" font-weight="700" fill="#1b223c">execute / ask</text>
+
+            <path d="M 690 374 L 809 374 L 809 288" fill="none" stroke="#1b223c" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <text x="752" y="366" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b223c">outcome oₜ:ₜ₊ₕ</text>
+
+            <!-- Feedback Loop 1: V -> M -->
+            <path d="M 885 280 L 885 442 L 171 442 L 171 288" fill="none" stroke="#1868c7" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+            <rect x="285" y="428" width="410" height="28" rx="14" fill="#eef5ff" stroke="#1868c7" stroke-width="1.3"/>
+            <text x="490" y="446" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1868c7">
+              Verified Outcomes &amp; Failure Logs → Experience Revision (Mₜ₊₁)
+            </text>
+          </svg>
+
+          <!-- Interactive Layer Inspector -->
+          <div class="loop-inspector" id="loop-inspector">
+            <div class="insp-tabs" role="tablist" aria-label="MTV Engine Inspector">
+              <button type="button" class="insp-tab is-active" data-node="M">[M] Memory</button>
+              <button type="button" class="insp-tab" data-node="T">[T] Trust</button>
+              <button type="button" class="insp-tab" data-node="V">[V] Verification</button>
+            </div>
+            <div class="insp-content" id="insp-content">
+              <h4>[M] Spatial Memory Lifecycle Engine — What the robot retains</h4>
+              <p><strong>Input → Output:</strong> Multi-modal observations &amp; verified outcomes ($u_t, y_t$) → Action-sufficient spatial memory $\mathcal{M}_t$ with volatility $\nu_i$ and provenance $\pi_i$.</p>
+              <p><strong>Why indispensable:</strong> Without Memory, every mission starts from scratch—Trust degrades into blind one-shot guessing and repeated human burden.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tri-note-grid">
+          <div class="tri-note">
+            <span class="pill" style="background:var(--m-soft);color:var(--m-main);">Without M</span><br/>
+            <strong>Memory 없는 Trust</strong>는 매번 처음부터 추측하는 단기 기억 상실 상태가 되어 장기 공존이 불가능합니다.
+          </div>
+          <div class="tri-note">
+            <span class="pill" style="background:var(--t-soft);color:var(--t-main);">Without T</span><br/>
+            <strong>Trust 없는 Verification</strong>은 "무엇이 성공/위반인지" 검증할 실행 기준(Action Contract) 자체가 없습니다.
+          </div>
+          <div class="tri-note">
+            <span class="pill" style="background:var(--v-soft);color:var(--v-main);">Without V</span><br/>
+            <strong>Verification 없는 Memory</strong>는 낡고 오염된 기억이 누적되어 스스로 붕괴(Memory Contamination)합니다.
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · PILLAR M -->
+      <section id="pillar-m" class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-eyebrow">03 · Pillar M</span>
+          <h2>Memory — Spatial Memory Lifecycle Engine</h2>
+        </div>
+
+        <div class="pillar-panel m">
+          <div class="pillar-banner">
+            <div class="pillar-id">
+              <div class="pillar-badge">M</div>
+              <div>
+                <h3>Memory <span style="font-weight:500;color:var(--muted);font-size:13.5px;">(GSI + ASM · Persistent의 진화)</span></h3>
+                <div class="sub-engine">Spatial Memory Lifecycle Engine</div>
+              </div>
+            </div>
+            <span class="role-chip">What the robot retains</span>
+          </div>
+          <div class="pillar-content">
+            <blockquote class="ssi-quote">
+              세계가 계속 바뀔 때, 로봇은 공간 경험 중 무엇을 남기고, 무엇을 의심·갱신·망각하며, 이종 로봇 간에 어떻게 공유해야 현재와 미래의 행동을 가장 잘 돕는가?
+            </blockquote>
+
+            <div class="vocab-row">
+              <span class="vchip verb">Retain</span>
+              <span class="vchip verb">Update</span>
+              <span class="vchip verb">Forget</span>
+              <span class="vchip verb">Share</span>
+              <span class="vchip">Memory Lifecycle</span>
+              <span class="vchip">Volatility</span>
+              <span class="vchip">Forgetting &amp; Decay</span>
+              <span class="vchip">Provenance</span>
+              <span class="vchip">Cross-Embodiment Sharing</span>
+              <span class="vchip">Action-Sufficient Memory</span>
+            </div>
+
+            <div class="math-card">
+              <div class="math-card-label">Formal Spine · Memory State &amp; Utility-Aware Forgetting</div>
+              <div class="eq-scroll">
+                $$\mathcal{M}_t = \Big\{(e_i,\, \pi_i,\, \nu_i,\, \tau_i,\, \kappa_i)\Big\}_{i=1}^{N_t}$$
+                $$\mathcal{M}_{t+1}^* \;=\; \arg\min_{\mathcal{M}' \subseteq \mathcal{M}_t \cup \{u_t\}} \;\underbrace{\mathbb{E}_{\tau \sim \mathcal{D}_{\text{task}}}\!\Big[ J\!\big(\pi(\mathcal{M}_{\text{full}}), \tau\big) - J\!\big(\pi(\mathcal{M}'), \tau\big) \Big]}_{\text{Forgetting Regret }\; \mathcal{R}_{\text{forget}}(\mathcal{M}')} \;+\; \lambda \cdot \underbrace{\operatorname{Cost}(\mathcal{M}')}_{\text{Storage / Refresh / Latency}}$$
+              </div>
+              <p class="math-explain">
+                각 기억 단위 $i$는 공간 경험 $e_i$, 출처·센서·몸체 메타데이터 $\pi_i$, 환경 변동성 $\nu_i$, 유효시각 $\tau_i$, 유지·검색 비용 $\kappa_i$를 함께 보관합니다. 좋은 공간기억은 모든 픽셀을 복제하는 완전 지도($\mathcal{M}_{\text{full}}$)가 아니라, <strong>과업 수행 손실(Forgetting Regret)과 유지 비용을 동시에 최소화하는 행동 충분 기억(Action-Sufficient Memory)</strong>입니다.
+              </p>
+            </div>
+
+            <div class="pillar-foot-grid">
+              <div class="foot-box">
+                <span class="foot-box-label">Published Foundations &amp; Ongoing Grants</span>
+                <code>Scan Context</code> (IROS ’18) · <code>1-Day Learning, 1-Year Localization</code> (RA-L ’19) · <code>MulRan</code> (ICRA ’20) · <code>Scan Context++</code> (T-RO ’22) · <code>LT-mapper</code> (ICRA ’22) · <code>LT-Mem</code> (IROS ’26) · <code>Mag4D-SLAM</code> (IROS ’26) · <code>MR.ScaleMaster</code> (arXiv ’26)<br/>
+                과제: <strong>AIMS, 글로컬랩, 기초연구실(BRL), 지역거점AX</strong>
+              </div>
+              <div class="foot-box">
+                <span class="foot-box-label">2045 National Frontier Alignment</span>
+                <strong>#4</strong> 인간공존형 범용 휴머노이드 (장기 해마)<br/>
+                <strong>#1</strong> 경험 기반 자율진화 · <strong>#20</strong> 스스로 바뀌는 도시공간 (4D 공유기억)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · PILLAR T -->
+      <section id="pillar-t" class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-eyebrow">04 · Pillar T</span>
+          <h2>Trust — Calibrated Trust &amp; Action Contract Layer</h2>
+        </div>
+
+        <div class="pillar-panel t">
+          <div class="pillar-banner">
+            <div class="pillar-id">
+              <div class="pillar-badge">T</div>
+              <div>
+                <h3>Trust <span style="font-weight:500;color:var(--muted);font-size:13.5px;">(CSI + ESI · Intent-Grounded + Calibration)</span></h3>
+                <div class="sub-engine">Calibrated Trust &amp; Executable Action Contract Layer</div>
+              </div>
+            </div>
+            <span class="role-chip">What the robot commits to</span>
+          </div>
+          <div class="pillar-content">
+            <blockquote class="ssi-quote">
+              “In APRL, Trust is not a subjective sentiment; it is a calibrated contract connecting epistemic uncertainty, human intent, and physical executability.”
+            </blockquote>
+            <p class="pillar-prose" data-lang="ko">
+              사람은 좌표나 관절 궤적이 아니라 맥락이 생략된 자연어와 지시로 로봇에게 요청합니다. APRL의 Trust 계층은 이러한 모호한 의도와 불완전한 공간기억을 <strong>검증 가능한 실행 계약(Executable Action Contract)</strong>으로 번역하며, 확신이 보정된 안전 기준에 미치지 못할 때는 무리하게 실행하지 않고 <strong>최소 부담의 질문이나 추가 관측</strong>을 선택합니다.
+            </p>
+            <p class="pillar-prose" data-lang="en">
+              People do not command robots in metric coordinates or joint trajectories; they speak, gesture, and omit implicit context. APRL’s Trust layer translates uncertain spatial memory and ambiguous human intent into a verifiable <strong>Executable Action Contract</strong>—abstaining from reckless execution and choosing minimal-burden clarification or active observation whenever calibrated risk exceeds bounds.
+            </p>
+
+            <div class="vocab-row">
+              <span class="vchip verb">Calibrate</span>
+              <span class="vchip verb">Ground</span>
+              <span class="vchip verb">Clarify</span>
+              <span class="vchip verb">Contract</span>
+              <span class="vchip">Calibrated Trust</span>
+              <span class="vchip">Executable Action Contract</span>
+              <span class="vchip">Intent Grounding</span>
+              <span class="vchip">Selective Clarification</span>
+              <span class="vchip">Uncertainty &amp; Abstention</span>
+              <span class="vchip">Policy–Executor Alignment</span>
+            </div>
+
+            <div class="math-card">
+              <div class="math-card-label">Formal Spine · Action Contract Tuple &amp; Risk-Bounded Ask-or-Act</div>
+              <div class="eq-scroll">
+                $$\mathcal{C}_t \;=\; \big\langle\, a_t,\;\; g_t,\;\; H_t,\;\; \hat{p}_t,\;\; \mathcal{S}_t,\;\; \mathcal{E}_{\text{obs}},\;\; \rho_t \,\big\rangle$$
+                $$u_t^* \;=\; \begin{cases} \operatorname{Execute}(\mathcal{C}_t), & \text{if }\; \mathbb{P}\!\big(\mathcal{S}_t \land \mathrm{Succ}(\mathcal{C}_t) \mid \mathcal{M}_t, o_t, h_t\big) \ge 1 - \alpha \\[6pt] \displaystyle\arg\min_{q \in \mathcal{Q}_{\text{ask}} \cup \mathcal{Q}_{\text{obs}}} \!\Big[\, c(q) - \beta\,\mathbb{I}\!\big(g^*; r(q) \mid \mathcal{M}_t, o_t, h_t\big) \Big], & \text{otherwise} \end{cases}$$
+              </div>
+              <p class="math-explain">
+                실행 계약 $\mathcal{C}_t$는 행동 유형 $a_t$, 메트릭 공간 목표 $g_t$, 실행 지평 $H_t$, 보정된 신뢰도 $\hat{p}_t$, 안전 불변조건 $\mathcal{S}_t$, 기대 관측 $\mathcal{E}_{\text{obs}}$, 실패 복구 정책 $\rho_t$로 정의됩니다. 성공·안전 확률이 보정 임계값 $1-\alpha$ 미만이면 섣불리 행동하지 않고, 인간 부담 비용 $c(q)$ 대비 의도 불확실성 해소량($\mathbb{I}$)이 최대인 최소 질문 또는 능동 관측 $q$를 선택합니다.
+              </p>
+            </div>
+
+            <div class="pillar-foot-grid">
+              <div class="foot-box">
+                <span class="foot-box-label">Published Foundations &amp; Ongoing Grants</span>
+                <code>Human-Like Instruction Navigation</code> (IROS ’25 WS Best Poster) · <code>Implicit Goals &amp; Sparse Memory</code> (IFAC ’26) · <code>Hint–Object Alignment</code> (ICRA ’26 WS) · <code>Floorplan-based Point-to-Language Navigation</code> (ICROS ’26) · <code>Rendezvous Briefing</code> (ICROS ’26)<br/>
+                과제: <strong>AIMS, 산업부 RFM 휴머노이드, AI스타펠로우십, 이노코어</strong>
+              </div>
+              <div class="foot-box">
+                <span class="foot-box-label">2045 National Frontier Alignment</span>
+                <strong>#4</strong> 인간공존형 범용 휴머노이드 (암묵 의도·안전 실행 계약)<br/>
+                <strong>#9</strong> 뇌-AI 융합 지능 (저대역폭 의도-행동 인터페이스 협업)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · PILLAR V -->
+      <section id="pillar-v" class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-eyebrow">05 · Pillar V</span>
+          <h2>Verification — Physical AI Stress-Test &amp; Runtime Verifier</h2>
+        </div>
+
+        <div class="pillar-panel v">
+          <div class="pillar-banner">
+            <div class="pillar-id">
+              <div class="pillar-badge">V</div>
+              <div>
+                <h3>Verification <span style="font-weight:500;color:var(--muted);font-size:13.5px;">(RGP + ESI · Resilient + Supervision)</span></h3>
+                <div class="sub-engine">Physical AI Stress-Test &amp; Runtime Verifier</div>
+              </div>
+            </div>
+            <span class="role-chip">What the world confirms</span>
+          </div>
+          <div class="pillar-content">
+            <blockquote class="ssi-quote">
+              거대 파운데이션 모델과 로봇 정책이 실제 물리 세계에서 언제·왜 조용히 실패하는지 어떻게 사전에 입증하고, 배포 시점에 실시간으로 감독·복구해 기억을 교정할 것인가?
+            </blockquote>
+
+            <div class="vocab-row">
+              <span class="vchip verb">Stress-Test</span>
+              <span class="vchip verb">Verify</span>
+              <span class="vchip verb">Supervise</span>
+              <span class="vchip verb">Recover</span>
+              <span class="vchip">Stress-Test Science</span>
+              <span class="vchip">Runtime Verification</span>
+              <span class="vchip">Runtime Harnessing</span>
+              <span class="vchip">Closed-Loop Supervision</span>
+              <span class="vchip">Causal Failure Diagnosis</span>
+              <span class="vchip">Outcome-Driven Recovery</span>
+            </div>
+
+            <div class="math-card">
+              <div class="math-card-label">Formal Spine · Stress-Test Shift Gap &amp; Budget-Aware Runtime Verification</div>
+              <div class="eq-scroll">
+                $$\Delta_{\text{real}}(\pi;\, \xi) \;=\; \operatorname{Perf}_{\text{offline}}(\pi) - \operatorname{Perf}_{\text{closed-loop}}(\pi;\, \xi), \quad \xi \in \Xi = \{\text{scale, time, cond, dist, embod, horiz}\}$$
+                $$y_t \;=\; \mathcal{V}_t\!\big(o_{t:t+H},\, \mathcal{C}_t;\, b_t\big) \in \{\text{Confirmed},\, \text{Violated},\, \text{Uncertain}\} \;\Longrightarrow\; \mathcal{M}_{t+1} = \operatorname{Revise}\!\big(\mathcal{M}_t,\, \mathcal{C}_t,\, y_t\big)$$
+              </div>
+              <p class="math-explain">
+                오프라인 벤치마크가 가리는 실세계 붕괴 축 $\xi \in \Xi$에 대해 폐루프 성능 격차 $\Delta_{\text{real}}$을 인과적으로 규명하고, 실행 중에는 연산·시간 예산 $b_t$ 안에서 계약 $\mathcal{C}_t$의 충족 여부 $y_t$를 실시간 판정합니다. 위반·불확실성 감지 시 복구 정책 $\rho_t$를 실행하고, 물리 결과를 기억 갱신 함수 $\operatorname{Revise}$로 환류합니다.
+              </p>
+            </div>
+
+            <div class="pillar-foot-grid">
+              <div class="foot-box">
+                <span class="foot-box-label">Published Foundations &amp; Ongoing Grants</span>
+                <code>Remove, then Revert</code> (IROS ’20) · <code>ScaleMaster</code> (ICRA ’26) · <code>Planetary Perception Survey</code> (ICRA ’26 WS) · <code>MarsLab Simulator</code><br/>
+                과제: <strong>산업부 RFM 휴머노이드, DGIST 스타트업, 지역거점AX, 산학실증</strong>
+              </div>
+              <div class="foot-box">
+                <span class="foot-box-label">2045 National Frontier Alignment</span>
+                <strong>#6</strong> 초지능 검증·감독 (Physical AI 버전)<br/>
+                <strong>#1</strong> 배포 시점 자기교정 · <strong>#10/#19/#23</strong> 극한 환경 신뢰성 검증
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · 5-YEAR PLAN & PORTFOLIO CONVERGENCE -->
+      <section id="roadmap" class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-eyebrow">06 · 5-Year Research Plan (2027–2032)</span>
+          <h2>5-Year Plan &amp; Portfolio Convergence (2027–2032)</h2>
+        </div>
+        <p class="rs-lead" data-lang="ko">
+          본 문서는 <strong>2027년부터 2032년까지의 APRL 5개년 연구 계획(5-Year Research Plan)</strong>입니다. 현재 수행 중인 장기 과제군을 서로 다른 프로젝트로 흩어지게 두지 않고, 하나의 <strong>MTV (Memory–Trust–Verification) Stack</strong>으로 수렴시켜 2045 미래기술 핵심 난제(#4·#6·#1·#20)의 결정적 원천기술을 5년 내 확보합니다.
+        </p>
+        <p class="rs-lead" data-lang="en">
+          This statement defines <strong>APRL’s 5-Year Research Plan (2027–2032)</strong>. All ongoing research grants converge onto a unified <strong>MTV (Memory–Trust–Verification) Stack</strong>, compounding shared data, theory, and runtime infrastructure toward four national frontier targets (#4, #6, #1, #20).
+        </p>
+
+        <!-- FIGURE 3 SVG -->
+        <div class="diagram-frame">
+          <div class="diagram-caption-bar">
+            <strong>Figure 3. 5-Year Portfolio Convergence: Ongoing Grants → MTV Stack → 2045 Frontier</strong>
+            <span>One experimental spine, 5-year compounding roadmap (2027–2032)</span>
+          </div>
+          <svg viewBox="0 0 980 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5-Year Portfolio Convergence Pipeline">
+            <defs>
+              <marker id="ac1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7c8ea3"/></marker>
+              <marker id="ac2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1b223c"/></marker>
+            </defs>
+
+            <text x="145" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#6b7a8e" letter-spacing="0.8">ONGOING GRANTS (2025–2034)</text>
+            <text x="490" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1868c7" letter-spacing="0.8">APRL MTV CORE STACK</text>
+            <text x="835" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1b223c" letter-spacing="0.8">2045 FRONTIER TARGETS</text>
+
+            <g>
+              <rect x="20" y="40" width="250" height="42" rx="8" fill="#f5f8fc" stroke="#cbd7e6" stroke-width="1.2"/>
+              <text x="145" y="59" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1b223c">AIMS 신진연구 (2026–2030)</text>
+              <text x="145" y="74" text-anchor="middle" font-size="9.8" fill="#566476">Memory-Augmented Spatial Intelligence</text>
+
+              <rect x="20" y="92" width="250" height="42" rx="8" fill="#f5f8fc" stroke="#cbd7e6" stroke-width="1.2"/>
+              <text x="145" y="111" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1b223c">글로컬랩 (2025–2034, 9년)</text>
+              <text x="145" y="126" text-anchor="middle" font-size="9.8" fill="#566476">TransHuman Robotics Research Center</text>
+
+              <rect x="20" y="144" width="250" height="42" rx="8" fill="#f5f8fc" stroke="#cbd7e6" stroke-width="1.2"/>
+              <text x="145" y="163" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1b223c">산업부 RFM 휴머노이드 (2026–2029)</text>
+              <text x="145" y="178" text-anchor="middle" font-size="9.8" fill="#566476">Humanoid Spatial Intelligence &amp; Execution</text>
+
+              <rect x="20" y="196" width="250" height="42" rx="8" fill="#f5f8fc" stroke="#cbd7e6" stroke-width="1.2"/>
+              <text x="145" y="215" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1b223c">기초연구실 BRL &amp; 지역거점AX</text>
+              <text x="145" y="230" text-anchor="middle" font-size="9.8" fill="#566476">Morphogenetic Mobility · Multi-Modal Sensing</text>
+
+              <rect x="20" y="248" width="250" height="42" rx="8" fill="#f5f8fc" stroke="#cbd7e6" stroke-width="1.2"/>
+              <text x="145" y="267" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1b223c">AI스타펠로우십 &amp; 이노코어</text>
+              <text x="145" y="282" text-anchor="middle" font-size="9.8" fill="#566476">Human-Centered / Bio-Embodied Physical AI</text>
+
+              <rect x="20" y="300" width="250" height="42" rx="8" fill="#f5f8fc" stroke="#cbd7e6" stroke-width="1.2"/>
+              <text x="145" y="319" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1b223c">DGIST 스타트업 &amp; 산학실증</text>
+              <text x="145" y="334" text-anchor="middle" font-size="9.8" fill="#566476">Self-Evolving Robot-Web · Factory AMR</text>
+            </g>
+
+            <g fill="none" stroke="#8ea2b8" stroke-width="1.3" marker-end="url(#ac1)">
+              <path d="M 270 61 C 315 61, 320 90, 358 90"/>
+              <path d="M 270 61 C 315 61, 320 182, 358 182"/>
+              <path d="M 270 113 C 315 113, 320 99, 358 99"/>
+              <path d="M 270 165 C 315 165, 320 191, 358 191"/>
+              <path d="M 270 165 C 315 165, 320 280, 358 280"/>
+              <path d="M 270 217 C 315 217, 320 109, 358 109"/>
+              <path d="M 270 217 C 315 217, 320 289, 358 289"/>
+              <path d="M 270 269 C 315 269, 320 201, 358 201"/>
+              <path d="M 270 321 C 315 321, 320 299, 358 299"/>
+            </g>
+
+            <rect x="365" y="52" width="250" height="82" rx="11" fill="#1868c7"/>
+            <text x="490" y="79" text-anchor="middle" font-size="13.8" font-weight="850" fill="#ffffff">[M] Spatial Memory Engine</text>
+            <text x="490" y="99" text-anchor="middle" font-size="10.6" fill="#e0efff">Lifecycle · Volatility · Forgetting</text>
+            <text x="490" y="116" text-anchor="middle" font-size="10.3" fill="#b7d8ff">Cross-Robot Shared Memory DB</text>
+
+            <rect x="365" y="150" width="250" height="82" rx="11" fill="#0e7c6b"/>
+            <text x="490" y="177" text-anchor="middle" font-size="13.8" font-weight="850" fill="#ffffff">[T] Calibrated Trust Layer</text>
+            <text x="490" y="197" text-anchor="middle" font-size="10.6" fill="#dbf7f2">Action Contract · Intent Grounding</text>
+            <text x="490" y="214" text-anchor="middle" font-size="10.3" fill="#b0ebe0">Conformal Calibration · Ask-or-Act</text>
+
+            <rect x="365" y="248" width="250" height="82" rx="11" fill="#d65529"/>
+            <text x="490" y="275" text-anchor="middle" font-size="13.8" font-weight="850" fill="#ffffff">[V] Runtime Verifier Engine</text>
+            <text x="490" y="295" text-anchor="middle" font-size="10.6" fill="#fde6dd">Stress-Test Science · Supervision</text>
+            <text x="490" y="312" text-anchor="middle" font-size="10.3" fill="#f9c7b5">Failure Taxonomy · Closed-Loop Recovery</text>
+
+            <g fill="none" stroke="#1b223c" stroke-width="1.6" marker-end="url(#ac2)">
+              <path d="M 615 93 C 658 93, 662 74, 702 74"/>
+              <path d="M 615 93 C 658 93, 662 230, 702 230"/>
+              <path d="M 615 93 C 658 93, 662 306, 702 306"/>
+              <path d="M 615 191 C 658 191, 662 86, 702 86"/>
+              <path d="M 615 191 C 658 191, 662 156, 702 156"/>
+              <path d="M 615 289 C 658 289, 662 166, 702 166"/>
+              <path d="M 615 289 C 658 289, 662 242, 702 242"/>
+            </g>
+
+            <rect x="710" y="44" width="250" height="64" rx="10" fill="#1b223c"/>
+            <text x="835" y="68" text-anchor="middle" font-size="12.8" font-weight="850" fill="#8ad3f5">#4 인간공존형 범용 휴머노이드</text>
+            <text x="835" y="88" text-anchor="middle" font-size="10.3" fill="#dbeaf5">장기 해마(M) + 안전 실행 계약(T)</text>
+
+            <rect x="710" y="122" width="250" height="64" rx="10" fill="#1b223c"/>
+            <text x="835" y="146" text-anchor="middle" font-size="12.8" font-weight="850" fill="#ffd2c1">#6 초지능 검증·감독</text>
+            <text x="835" y="166" text-anchor="middle" font-size="10.3" fill="#dbeaf5">Physical AI 스트레스 테스트 &amp; 런타임 감독(V)</text>
+
+            <rect x="710" y="200" width="250" height="64" rx="10" fill="#184266"/>
+            <text x="835" y="224" text-anchor="middle" font-size="12.8" font-weight="850" fill="#a2f0e2">#1 자율진화형 범용지능</text>
+            <text x="835" y="244" text-anchor="middle" font-size="10.3" fill="#dbeaf5">경험 환류 기반 배포 시점 자기교정(V→M)</text>
+
+            <rect x="710" y="278" width="250" height="64" rx="10" fill="#2b4963"/>
+            <text x="835" y="302" text-anchor="middle" font-size="12.8" font-weight="850" fill="#f7d992">#20 스스로 바뀌는 도시공간</text>
+            <text x="835" y="322" text-anchor="middle" font-size="10.3" fill="#dbeaf5">Living City 4D 공간기억 OS (+ #10/#19)</text>
+          </svg>
+        </div>
+
+        <div class="phase-grid">
+          <div class="phase-card">
+            <div class="phase-period">Phase 1 · 2027–2028</div>
+            <h4>코어 이론화 &amp; MTV Stack 기반 구축</h4>
+            <p>현재 수행 과제들의 산출물을 MTV 3대 공통 엔진으로 통합합니다. Memory Sufficiency·Action Contract·Runtime Verifier의 수학적 정식화와 재현 가능한 평가 인프라를 완성합니다.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-period">Phase 2 · 2029–2030</div>
+            <h4>휴머노이드·다중 로봇 폐루프 실증</h4>
+            <p>AIMS·산업부 RFM 휴머노이드·BRL·지역거점AX의 핵심 기술을 MTV Loop로 결합해, 장기간 변화하는 실제 환경에서 휴머노이드·모바일 매니퓰레이터의 신뢰 실행과 자기교정을 검증합니다.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-period">Phase 3 · 2031–2032</div>
+            <h4>Collective MTV &amp; 표준 생태계 확립</h4>
+            <p>단일 로봇을 넘어 이종 로봇·도시 인프라가 경험을 상호 검증·공유하는 Collective MTV를 완성하고, 글로컬랩 장기 연구와 연계해 국제 벤치마크 및 Physical AI 검증 표준을 주도합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 · CLOSING STATEMENT & READING PATHWAY -->
+      <section id="closing" class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-eyebrow">07 · Closing Statement &amp; Lineage</span>
+          <h2>Closing Statement &amp; APRL Research Pathway</h2>
+        </div>
+
+        <div class="closing-box">
+          <div class="c-kicker">APRL Research Statement v3.0 · Closing Continuity</div>
+          <blockquote>
+            “v1 asked what shared experience robots should build (<em>Experience 2.0</em>). v2 and v2.1 defined the qualities and five spatial axes it must exhibit (<em>Persistent, Intent-Grounded, Resilient · Situated Spatial Intelligence</em>). v3 formalizes the three architectural layers that make it real: the <strong>MTV (Memory–Trust–Verification) Stack</strong>.”
+          </blockquote>
+          <p class="c-sub" data-lang="ko">
+            공간지능은 완성된 지도 안에서 끝나지 않습니다. 변화하는 현실 속에서 무엇을 기억하고 잊을지 결정하고(<strong>Memory</strong>), 불확실성과 인간 의도를 보정된 실행 계약으로 바꾸며(<strong>Trust</strong>), 물리적 실행 결과를 검증·복구해 다시 기억을 고치는(<strong>Verification</strong>) 닫힌 루프 위에서 비로소 신뢰할 수 있는 자율성이 완성됩니다.
+          </p>
+          <p class="c-sub" data-lang="en">
+            Spatial intelligence is never finished inside a static map. Reliable physical autonomy emerges only when robots decide what to retain and forget (<strong>Memory</strong>), commit through calibrated executable contracts (<strong>Trust</strong>), and verify outcomes in the real world to continuously revise their understanding (<strong>Verification</strong>).
+          </p>
+          <div class="closing-motto">
+            The map is not the product. Memory, Trust, and Verification are. — Retain what matters. Commit with calibration. Verify in the real world.
+          </div>
+        </div>
+
+        <div class="pathway-links" aria-label="APRL Research Statement Reading Pathway">
+          <a class="pathway-link" href="https://gisbi-kim.github.io/aprl-research-vision/" target="_blank" rel="noopener">
+            <div><small>v2.0 · Research Vision</small><strong>Persistent, Intent-Grounded, Resilient Embodied Intelligence</strong></div>
+            <span>↗</span>
+          </a>
+          <a class="pathway-link" href="https://gisbi-kim.github.io/situated-spatial-intelligence/" target="_blank" rel="noopener">
+            <div><small>v2.1 · Research Statement</small><strong>Situated Spatial Intelligence (GSI·RGP·ASM·CSI·ESI)</strong></div>
+            <span>↗</span>
+          </a>
+          <a class="pathway-link" href="https://gisbi-kim.github.io/aprl-research-philosophy/" target="_blank" rel="noopener">
+            <div><small>Foundational Text</small><strong>APRL Research Philosophy: From Maps to Experience</strong></div>
+            <span>↗</span>
+          </a>
+          <a class="pathway-link" href="https://gisbi-kim.github.io/situated-spatial-memory-manifesto/" target="_blank" rel="noopener">
+            <div><small>Manifesto</small><strong>APRL Situated Spatial Memory Manifesto</strong></div>
+            <span>↗</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- STICKY RIGHT TOC -->
+    <aside class="toc-aside" aria-label="Table of contents">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list" id="toc-list">
+        <li><a href="#motivation">00 · Motivating Questions</a></li>
+        <li><a href="#trilogy">01 · v1 → v2.1 → v3 Trilogy</a></li>
+        <li><a href="#architecture">02 · MTV Loop</a></li>
+        <li><a href="#pillar-m">03 · Pillar M (Memory)</a></li>
+        <li><a href="#pillar-t">04 · Pillar T (Trust)</a></li>
+        <li><a href="#pillar-v">05 · Pillar V (Verification)</a></li>
+        <li><a href="#roadmap">06 · 5-Year Plan (2027–2032)</a></li>
+        <li><a href="#closing">07 · Closing &amp; Lineage</a></li>
+      </ul>
+      <div class="toc-divider"></div>
+      <div class="toc-title">APRL Links</div>
+      <div class="toc-links">
+        <a href="https://team-aprl.github.io/research.html" target="_blank" rel="noopener">APRL Research Page ↗</a>
+        <a href="https://gisbi-kim.github.io/situated-spatial-intelligence/" target="_blank" rel="noopener">RS v2.1 (SSI) ↗</a>
+        <a href="https://team-aprl.github.io/publications.html" target="_blank" rel="noopener">Publications ↗</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>APRL</strong> · Autonomy and Perceptual Robotics Lab, Department of Robotics &amp; Mechatronics Engineering, DGIST</span>
+      <span>Research Statement v3.0 · MTV (Memory–Trust–Verification)</span>
+    </div>
+  </footer>
+
+  <script src="./assets/katex/katex.min.js"></script>
+  <script src="./assets/katex/contrib/auto-render.min.js"></script>
+  <script>
+    // 0. Deterministic KaTeX math rendering (no defer/onload race condition)
+    const KATEX_OPTS = {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false,
+      strict: false
+    };
+    function renderAllMath(target = document.body) {
+      if (typeof window.renderMathInElement === 'function') {
+        window.renderMathInElement(target, KATEX_OPTS);
+      }
+    }
+    renderAllMath(document.body);
+    document.addEventListener('DOMContentLoaded', () => renderAllMath(document.body));
+    window.addEventListener('load', () => renderAllMath(document.body));
+
+    // 1. Language Toggle (KO / EN)
+    const btnKo = document.getElementById('btn-ko');
+    const btnEn = document.getElementById('btn-en');
+    function setLang(lang) {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.lang = lang;
+      btnKo.classList.toggle('is-active', lang === 'ko');
+      btnEn.classList.toggle('is-active', lang === 'en');
+    }
+    btnKo.addEventListener('click', () => setLang('ko'));
+    btnEn.addEventListener('click', () => setLang('en'));
+
+    // 2. Theme Toggle (Light / Dark)
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('theme-dark');
+      btnTheme.textContent = dark ? 'Light' : 'Dark';
+    });
+
+    // 3. Interactive MTV Loop Inspector
+    const NODE_INFO = {
+      M: {
+        title: '[M] Spatial Memory Lifecycle Engine — What the robot retains',
+        io: 'Multi-modal observations & verified outcomes (uₜ, yₜ) → Action-sufficient memory Mₜ with explicit volatility νᵢ, provenance πᵢ, and maintenance cost κᵢ.',
+        why: 'Without Memory, every mission starts from scratch—Trust collapses into one-shot guessing and repeated human intervention.'
+      },
+      T: {
+        title: '[T] Calibrated Trust & Action Contract Layer — What the robot commits to',
+        io: 'Spatial memory Mₜ + implicit human intent hₜ → Executable Action Contract Cₜ = ⟨aₜ, gₜ, Hₜ, p̂ₜ, Sₜ, E_obs, ρₜ⟩ or minimum-burden clarification q*.',
+        why: 'Without Trust & Action Contracts, Verification has no formal specification of what counts as success, ambiguity, or safety violation.'
+      },
+      V: {
+        title: '[V] Physical AI Stress-Test & Runtime Verifier — What the world confirms',
+        io: 'Action Contract Cₜ + closed-loop physical trace oₜ:ₜ₊ₕ under compute budget bₜ → Verdict yₜ ∈ {Confirmed, Violated, Uncertain} → Recovery ρₜ & Memory Revision Mₜ₊₁.',
+        why: 'Without Verification, stale or erroneous observations accumulate silently, causing Memory Contamination and unrecoverable real-world failure.'
+      }
+    };
+
+    const inspTabs = document.querySelectorAll('.insp-tab');
+    const svgNodes = document.querySelectorAll('[data-select-node]');
+    const inspContent = document.getElementById('insp-content');
+
+    function selectNode(key) {
+      const d = NODE_INFO[key];
+      if (!d) return;
+      inspTabs.forEach(t => t.classList.toggle('is-active', t.dataset.node === key));
+      inspContent.innerHTML = `
+        <h4>${d.title}</h4>
+        <p><strong>Input → Output:</strong> ${d.io}</p>
+        <p><strong>Why indispensable:</strong> ${d.why}</p>
+      `;
+      renderAllMath(inspContent);
+    }
+    inspTabs.forEach(t => t.addEventListener('click', () => selectNode(t.dataset.node)));
+    svgNodes.forEach(g => {
+      g.addEventListener('click', () => selectNode(g.dataset.selectNode));
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(g.dataset.selectNode); }
+      });
+    });
+
+    // 4. Sticky TOC ScrollSpy
+    const tocLinks = Array.from(document.querySelectorAll('#toc-list a'));
+    const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
